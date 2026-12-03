@@ -1,0 +1,2162 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>10-Finger-Tipp-Training – Primarschule Erlensträsschen</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-paper: rgba(251, 249, 243, 0.92);
+      --bg-paper-strong: rgba(253, 251, 246, 0.96);
+      --ink-primary: #1c1b19;
+      --ink-secondary: #4a4641;
+      --ink-muted: #78726a;
+      --accent-crimson: #8b1e24;
+      --accent-gold: #a68446;
+      --border-crisp: #2b2927;
+      --border-subtle: rgba(43, 41, 39, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      background-color: #dad4c4;
+      /* Hochauflösendes Original-Streifenpapier ohne Weichzeichner */
+      background-image: url('Striped-Texture-OldDesignShop.jpg');
+      background-size: 680px auto;
+      background-repeat: repeat;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    .font-serif-school {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    .font-mono-prompt {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Kantige Pergament-/Papier-Karten mit präzisen 1px-Linien */
+    .paper-card {
+      background: var(--bg-paper);
+      border: 1px solid var(--border-crisp);
+      box-shadow:
+        4px 4px 0 rgba(28, 27, 25, 0.14),
+        inset 0 0 0 3px rgba(255, 255, 255, 0.65);
+    }
+
+    .paper-card-strong {
+      background: var(--bg-paper-strong);
+      border: 1px solid var(--border-crisp);
+      box-shadow:
+        6px 6px 0 rgba(28, 27, 25, 0.18),
+        inset 0 0 0 4px rgba(166, 132, 70, 0.22);
+    }
+
+    /* Freigestelltes Medaillon-Logo ohne hellgrauen Studio-Rand */
+    .emblem-cutout {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      filter: drop-shadow(0 5px 8px rgba(18, 16, 14, 0.38));
+    }
+
+    .emblem-cutout img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* Exakter Kreisausschnitt direkt auf der schwarzen Außenkante des Medaillons */
+      clip-path: circle(40.8% at 50% 50%);
+      -webkit-clip-path: circle(40.8% at 50% 50%);
+      transform: scale(1.22);
+      filter: contrast(1.06) saturate(1.05);
+      display: block;
+    }
+
+    /* Teleprompter-Bühne (strikt kantig) */
+    .teleprompter-viewport {
+      position: relative;
+      width: 100%;
+      height: 148px;
+      overflow: hidden;
+      background: #f8f5ec;
+      border-top: 1px solid var(--border-crisp);
+      border-bottom: 1px solid var(--border-crisp);
+      box-shadow: inset 0 4px 12px rgba(28, 25, 23, 0.07);
+      user-select: none;
+    }
+
+    .teleprompter-viewport::before,
+    .teleprompter-viewport::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 14%;
+      z-index: 15;
+      pointer-events: none;
+    }
+
+    .teleprompter-viewport::before {
+      left: 0;
+      background: linear-gradient(to right, rgba(248, 245, 236, 0.98) 15%, rgba(248, 245, 236, 0));
+    }
+
+    .teleprompter-viewport::after {
+      right: 0;
+      background: linear-gradient(to left, rgba(248, 245, 236, 0.98) 15%, rgba(248, 245, 236, 0));
+    }
+
+    /* Zentrierter roter Lesekopf */
+    .read-head {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      bottom: 10px;
+      width: 44px;
+      transform: translateX(-50%);
+      border-left: 2px solid var(--accent-crimson);
+      border-right: 2px solid var(--accent-gold);
+      background: rgba(166, 132, 70, 0.11);
+      z-index: 10;
+      pointer-events: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .read-head-arrow-top {
+      position: absolute;
+      top: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-top: 7px solid var(--accent-crimson);
+    }
+
+    .read-head-arrow-bottom {
+      position: absolute;
+      bottom: -7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 7px solid var(--accent-crimson);
+    }
+
+    /* Horizontales Zeichenband */
+    .teleprompter-track {
+      position: absolute;
+      top: 50%;
+      left: 0;
+      transform: translate3d(0, -50%, 0);
+      display: flex;
+      align-items: center;
+      white-space: pre;
+      will-change: transform;
+      padding: 0 12px;
+    }
+
+    .tp-char {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 54px;
+      font-size: 2.1rem;
+      line-height: 1;
+      color: var(--ink-primary);
+      transition: color 0.12s ease, opacity 0.15s ease;
+    }
+
+    .tp-char.typed {
+      color: #9ca3af;
+      opacity: 0.58;
+    }
+
+    .tp-char.current {
+      color: var(--accent-crimson);
+      font-weight: 600;
+      transform: scale(1.06);
+    }
+
+    .tp-char.space-symbol {
+      color: rgba(120, 114, 106, 0.45);
+      font-size: 1.35rem;
+    }
+
+    .tp-char.current.space-symbol {
+      color: var(--accent-crimson);
+    }
+
+    @keyframes subtleShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
+    }
+
+    .shake-error {
+      animation: subtleShake 0.28s ease-in-out;
+    }
+
+    /* Kantige Range-Slider */
+    input[type="range"] {
+      accent-color: var(--accent-crimson);
+      cursor: pointer;
+    }
+
+    #hidden-typer {
+      position: fixed;
+      opacity: 0;
+      pointer-events: none;
+      top: -100px;
+      left: -100px;
+    }
+
+    /* Druck-Stil für die Urkunde */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header, #view-setup, #view-typing, .no-print {
+        display: none !important;
+      }
+      #view-results {
+        display: block !important;
+        box-shadow: none !important;
+        border: 2px solid #1c1b19 !important;
+        background: #ffffff !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen selection:bg-stone-300 selection:text-stone-900">
+
+  <!-- Kopfzeile mit freigestelltem Medaillon der Primarschule Erlensträsschen -->
+  <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-2">
+    <div class="paper-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <!-- Branding -->
+      <div class="flex items-center gap-4">
+        <div class="emblem-cutout w-16 h-16 sm:w-20 sm:h-20" title="Primarschule Erlensträsschen – Klasse 6 (2026–2027)">
+          <img
+            src="logoUltimo Kopie.jpg"
+            alt="Medaillon Primarschule Erlensträsschen 6 2026 2027"
+            onerror="this.style.display='none'; this.parentElement.innerHTML='<span class=\'px-3 py-1.5 border border-stone-900 bg-stone-900 text-amber-200 font-serif-school text-xl font-bold\'>6</span>';"
+          />
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-widest text-stone-600 font-semibold">
+            Primarschule Erlensträsschen · Klasse 6 · 2026–2027
+          </p>
+          <h1 class="font-serif-school text-2xl sm:text-3xl font-bold text-stone-900 leading-tight">
+            10-Finger-Tipp-Atelier
+          </h1>
+        </div>
+      </div>
+
+      <!-- Ruhige Audio- & Raritäten-Steuerung (kantig) -->
+      <div class="flex flex-wrap items-center gap-3 text-sm">
+        <label class="inline-flex items-center gap-2 border border-stone-800 bg-stone-100/90 px-3 py-1.5 cursor-pointer select-none">
+          <input id="noise-enabled" type="checkbox" checked class="w-3.5 h-3.5 accent-red-900" />
+          <span class="text-stone-800 text-xs font-medium">Störgeräusche</span>
+        </label>
+
+        <div class="flex items-center gap-2 bg-stone-100/90 border border-stone-800 px-3 py-1.5">
+          <span class="text-stone-600 text-xs font-medium">Pegel:</span>
+          <input
+            id="noise-volume"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.65"
+            class="w-16 sm:w-20 h-1.5"
+            aria-label="Lautstärke der Störgeräusche"
+          />
+          <span id="noise-volume-label" class="text-xs font-mono-prompt text-stone-800 w-8 text-right">65%</span>
+        </div>
+
+        <button
+          id="btn-test-sound"
+          type="button"
+          class="px-3.5 py-1.5 border border-stone-900 bg-stone-50 hover:bg-stone-200 active:translate-y-px text-stone-900 font-medium text-xs transition flex items-center gap-1.5"
+          title="Zufällige Klang-Rarität anhören"
+        >
+          <svg class="w-3.5 h-3.5 text-red-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          <span>Klang-Rarität testen</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Kantige Randnotiz für aktuell abgespieltes Störgeräusch -->
+    <div class="h-7 mt-2 flex items-center justify-end">
+      <div
+        id="sound-toast"
+        class="opacity-0 transition-opacity duration-200 text-xs font-mono-prompt px-3 py-1 bg-stone-900 text-stone-100 border border-amber-600 flex items-center gap-2"
+      >
+        <span class="w-2 h-2 bg-amber-400 inline-block"></span>
+        <span id="sound-toast-text">Geräusch: Nebelhorn</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hauptbereich -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 pb-10 flex flex-col justify-center">
+
+    <!-- ========================================================= -->
+    <!-- MODUS 1: START / LEHRPERSONEN-EINGABE & TEXTVERWALTUNG    -->
+    <!-- ========================================================= -->
+    <section id="view-setup" class="paper-card p-6 sm:p-8 transition-all">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-stone-800/40">
+        <div>
+          <h2 class="font-serif-school text-2xl sm:text-3xl font-bold text-stone-900">
+            Übungstext &amp; Diktat vorbereiten
+          </h2>
+          <p class="text-sm text-stone-700 mt-1">
+            Tippe deinen Wunschtext direkt in das Feld unten, kopiere ihn hinein oder lade eine <code>.txt</code>-Datei.
+          </p>
+        </div>
+
+        <!-- Schweizer Schul-Vorlagen -->
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-preset="klasse6" class="preset-btn px-3 py-1.5 text-xs font-medium border border-stone-800 bg-white hover:bg-stone-200 text-stone-900 transition">
+            Vorlage 1: Erlensträsschen
+          </button>
+          <button type="button" data-preset="basel" class="preset-btn px-3 py-1.5 text-xs font-medium border border-stone-800 bg-white hover:bg-stone-200 text-stone-900 transition">
+            Vorlage 2: Basler Fähre
+          </button>
+          <button type="button" data-preset="sonderzeichen" class="preset-btn px-3 py-1.5 text-xs font-medium border border-stone-800 bg-white hover:bg-stone-200 text-stone-900 transition">
+            Vorlage 3: Umlaute &amp; Zeichen
+          </button>
+        </div>
+      </div>
+
+      <!-- Texteingabefeld + Datei-Import -->
+      <div class="mt-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <label for="input-source-text" class="text-xs font-semibold uppercase tracking-wider text-stone-800">
+            Aktiver Übungstext für die Teilnehmenden
+          </label>
+          <div class="flex items-center gap-3">
+            <label class="cursor-pointer px-2.5 py-1 text-xs font-medium border border-stone-700 bg-stone-100 hover:bg-stone-200 text-stone-900 transition">
+              <span>.txt-Datei laden</span>
+              <input id="file-import-txt" type="file" accept=".txt,text/plain" class="hidden" />
+            </label>
+            <button id="btn-clear-text" type="button" class="px-2.5 py-1 text-xs font-medium border border-stone-700 bg-stone-100 hover:bg-stone-200 text-stone-900 transition">
+              Feld leeren
+            </button>
+            <span id="setup-char-count" class="text-xs font-mono-prompt text-stone-700 font-semibold">0 Zeichen</span>
+          </div>
+        </div>
+
+        <textarea
+          id="input-source-text"
+          rows="5"
+          class="w-full border border-stone-900 bg-white/95 focus:bg-white focus:outline-2 focus:outline-stone-900 p-4 text-base sm:text-lg leading-relaxed text-stone-900 font-mono-prompt transition"
+          placeholder="Hier den gewünschten Text hineinkopieren oder eintippen..."
+        ></textarea>
+      </div>
+
+      <!-- Eigene Texte speichern & als fertige Klassen-HTML-Datei herunterladen -->
+      <div class="mt-4 bg-stone-100/85 border border-stone-800/60 p-4">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <input
+              id="custom-title-input"
+              type="text"
+              placeholder="Titel für eigene Übung (z. B. Diktat Woche 12)..."
+              class="flex-1 min-w-[210px] border border-stone-800 bg-white px-3 py-1.5 text-xs text-stone-900 focus:outline-none"
+            />
+            <button
+              id="btn-save-custom"
+              type="button"
+              class="px-3.5 py-1.5 border border-stone-900 bg-stone-800 hover:bg-stone-700 text-stone-50 text-xs font-medium transition"
+            >
+              Im Browser speichern
+            </button>
+          </div>
+
+          <button
+            id="btn-export-html"
+            type="button"
+            class="px-3.5 py-1.5 border border-stone-900 bg-amber-900/15 hover:bg-amber-900/25 text-stone-900 text-xs font-semibold transition flex items-center justify-center gap-1.5"
+            title="Lädt diese App als eigenständige HTML-Datei herunter, in der dein aktueller Text bereits fix eingebaut ist"
+          >
+            <svg class="w-3.5 h-3.5 text-red-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
+            </svg>
+            <span>Als fertige HTML-Datei mit diesem Text herunterladen</span>
+          </button>
+        </div>
+
+        <!-- Liste der gespeicherten eigenen Texte -->
+        <div id="saved-texts-container" class="hidden mt-3 pt-3 border-t border-stone-400/60">
+          <span class="block text-[11px] uppercase tracking-wider text-stone-600 font-semibold mb-2">
+            Gespeicherte eigene Übungen:
+          </span>
+          <div id="saved-texts-list" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Sprachausgabe-Einstellungen -->
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 bg-stone-100/85 border border-stone-800/60 p-4">
+        <div class="flex flex-col justify-between">
+          <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
+            Sprachausgabe (Diktat)
+          </span>
+          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none py-1">
+            <input id="tts-enabled" type="checkbox" checked class="w-4 h-4 accent-red-900" />
+            <span class="text-sm font-medium text-stone-900">Text aktiv vorsprechen</span>
+          </label>
+          <p class="text-xs text-stone-600 mt-1">
+            Spricht wortweise mit und passt sich dem Schreibtempo an.
+          </p>
+        </div>
+
+        <div class="flex flex-col justify-between">
+          <label for="tts-voice" class="text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
+            Deutsche Stimme
+          </label>
+          <select
+            id="tts-voice"
+            class="w-full border border-stone-800 bg-white px-3 py-1.5 text-sm text-stone-900 focus:outline-none"
+          >
+            <option value="">Systemstandard (Deutsch)</option>
+          </select>
+          <p class="text-xs text-stone-600 mt-1">
+            Wählt automatisch eine deutsche Systemstimme.
+          </p>
+        </div>
+
+        <div class="flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="tts-base-rate" class="text-xs font-semibold uppercase tracking-wider text-stone-700">
+              Grundtempo Stimme
+            </label>
+            <span id="tts-rate-label" class="text-xs font-mono-prompt text-stone-900 font-semibold">1.0x</span>
+          </div>
+          <input
+            id="tts-base-rate"
+            type="range"
+            min="0.7"
+            max="1.4"
+            step="0.05"
+            value="1.0"
+            class="w-full my-1.5"
+          />
+          <p class="text-xs text-stone-600 mt-1">
+            Beschleunigt sich dynamisch bei schnellem Tippen.
+          </p>
+        </div>
+      </div>
+
+      <!-- Status-/Hinweis-Meldung (statt alert) -->
+      <div id="setup-message" class="hidden mt-4 px-4 py-2.5 bg-stone-900 text-stone-100 border-l-4 border-amber-500 text-xs font-medium"></div>
+
+      <!-- Start-Button -->
+      <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-xs text-stone-700">
+          Grundstellung: Beide Zeigefinger auf <strong class="text-stone-900">F</strong> und <strong class="text-stone-900">J</strong> legen.
+        </p>
+        <button
+          id="btn-start-exercise"
+          type="button"
+          class="w-full sm:w-auto px-8 py-3.5 bg-stone-900 hover:bg-stone-800 active:translate-y-px text-stone-50 font-semibold text-base tracking-wide transition flex items-center justify-center gap-2.5 border border-stone-900"
+        >
+          <span>Übung starten</span>
+          <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODUS 2: TELEPROMPTER & TIPP-MODUS                        -->
+    <!-- ========================================================= -->
+    <section id="view-typing" class="hidden paper-card-strong overflow-hidden transition-all">
+      <!-- Obere Statusleiste -->
+      <div class="px-6 py-4 bg-stone-100/85 border-b border-stone-800/50 flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-5 sm:gap-7">
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-stone-600">Zeit</span>
+            <span id="live-time" class="font-mono-prompt text-lg font-semibold text-stone-900">00:00</span>
+          </div>
+          <div class="h-7 w-px bg-stone-400"></div>
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-stone-600">Tempo</span>
+            <span id="live-cpm" class="font-mono-prompt text-lg font-semibold text-stone-900">0 <span class="text-xs font-normal text-stone-600">APM</span></span>
+          </div>
+          <div class="h-7 w-px bg-stone-400"></div>
+          <div>
+            <span class="block text-[11px] uppercase tracking-wider text-stone-600">Fehler</span>
+            <span id="live-errors" class="font-mono-prompt text-lg font-semibold text-red-900">0</span>
+          </div>
+          <div class="h-7 w-px bg-stone-400 hidden sm:block"></div>
+          <div class="hidden sm:block">
+            <span class="block text-[11px] uppercase tracking-wider text-stone-600">Fortschritt</span>
+            <span id="live-progress" class="font-mono-prompt text-lg font-semibold text-stone-900">0%</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button
+            id="btn-repeat-word"
+            type="button"
+            class="px-3 py-1.5 border border-stone-800 bg-white hover:bg-stone-200 text-xs font-medium text-stone-900 transition"
+            title="Aktuelles Wort nochmals vorsprechen"
+          >
+            Wort wiederholen
+          </button>
+          <button
+            id="btn-abort-exercise"
+            type="button"
+            class="px-3 py-1.5 border border-stone-800 bg-white hover:bg-red-950/10 text-xs font-medium text-stone-900 hover:text-red-950 transition"
+          >
+            Abbrechen
+          </button>
+        </div>
+      </div>
+
+      <!-- Fortschrittsbalken -->
+      <div class="w-full h-2 bg-stone-200 border-b border-stone-400/50">
+        <div id="progress-bar-fill" class="h-full bg-red-900 transition-all duration-150" style="width: 0%"></div>
+      </div>
+
+      <!-- Aktuelles Wort als ruhige Orientierungshilfe über dem Band -->
+      <div class="px-6 pt-5 pb-3 flex flex-col items-center justify-center text-center">
+        <span class="text-[11px] uppercase tracking-widest text-stone-600 mb-1">Aktuelles Wort</span>
+        <div id="current-word-display" class="font-serif-school text-2xl sm:text-3xl font-bold text-stone-900 tracking-wide min-h-[2.25rem]">
+          Bereit ...
+        </div>
+      </div>
+
+      <!-- Horizontaler Teleprompter -->
+      <div id="teleprompter-box" class="teleprompter-viewport cursor-text" title="Klicken zum Fokussieren">
+        <div id="read-head" class="read-head">
+          <div class="read-head-arrow-top"></div>
+          <div class="read-head-arrow-bottom"></div>
+        </div>
+        <div id="teleprompter-track" class="teleprompter-track font-mono-prompt"></div>
+      </div>
+
+      <!-- Untere Hinweiszeile & Fokus-Status -->
+      <div class="px-6 py-4 bg-stone-100/75 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-700">
+        <div class="flex items-center gap-2">
+          <span id="focus-indicator" class="w-2.5 h-2.5 bg-emerald-800 inline-block"></span>
+          <span id="focus-status-text">Tastatur aktiv – tippe das Zeichen im roten Lesekopf.</span>
+        </div>
+        <div class="font-mono-prompt text-stone-700">
+          Nächstes Zeichen: <strong id="next-char-hint" class="text-stone-900 bg-white border border-stone-700 px-2 py-0.5">—</strong>
+        </div>
+      </div>
+
+      <input
+        id="hidden-typer"
+        type="text"
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="off"
+        spellcheck="false"
+        aria-label="Tippfeld"
+      />
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- MODUS 3: AUSWERTUNG / DRUCKBARE URKUNDE                   -->
+    <!-- ========================================================= -->
+    <section id="view-results" class="hidden paper-card-strong p-6 sm:p-10 transition-all">
+      <!-- Urkunden-Kopf mit großem freigestelltem Medaillon-Siegel -->
+      <div class="flex flex-col items-center text-center pb-6 border-b border-stone-800/50">
+        <div class="emblem-cutout w-28 h-28 sm:w-32 sm:h-32 mb-3">
+          <img
+            src="logoUltimo Kopie.jpg"
+            alt="Siegel Primarschule Erlensträsschen"
+            onerror="this.style.display='none';"
+          />
+        </div>
+        <p class="text-xs uppercase tracking-widest text-stone-600 font-semibold">
+          Primarschule Erlensträsschen · Klasse 6 · 2026–2027
+        </p>
+        <h2 class="font-serif-school text-3xl sm:text-4xl font-bold text-stone-900 mt-1">
+          Übungsauswertung
+        </h2>
+        <p id="result-subtitle" class="text-sm text-stone-700 mt-1">
+          Diktat- und Tippübung erfolgreich abgeschlossen.
+        </p>
+      </div>
+
+      <!-- Kennzahlen-Karten (kantig) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 my-7">
+        <div class="bg-white/90 border border-stone-800 p-4 text-center">
+          <span class="block text-xs uppercase tracking-wider text-stone-600">Benötigte Zeit</span>
+          <span id="res-time" class="font-mono-prompt text-2xl sm:text-3xl font-bold text-stone-900 mt-1 block">00:00</span>
+          <span class="text-[11px] text-stone-500">Minuten : Sekunden</span>
+        </div>
+
+        <div class="bg-white/90 border border-stone-800 p-4 text-center">
+          <span class="block text-xs uppercase tracking-wider text-stone-600">Geschwindigkeit</span>
+          <span id="res-cpm" class="font-mono-prompt text-2xl sm:text-3xl font-bold text-stone-900 mt-1 block">0</span>
+          <span id="res-wpm" class="text-[11px] text-stone-500">APM (0 WPM)</span>
+        </div>
+
+        <div class="bg-white/90 border border-stone-800 p-4 text-center">
+          <span class="block text-xs uppercase tracking-wider text-stone-600">Anschläge &amp; Fehler</span>
+          <span id="res-strokes-errors" class="font-mono-prompt text-2xl sm:text-3xl font-bold text-red-900 mt-1 block">0 / 0</span>
+          <span class="text-[11px] text-stone-500">Gesamt / Vertippt</span>
+        </div>
+
+        <div class="bg-white/90 border border-stone-800 p-4 text-center">
+          <span class="block text-xs uppercase tracking-wider text-stone-600">Genauigkeit</span>
+          <span id="res-accuracy" class="font-mono-prompt text-2xl sm:text-3xl font-bold text-stone-900 mt-1 block">100%</span>
+          <span class="text-[11px] text-stone-500">Trefferquote</span>
+        </div>
+      </div>
+
+      <!-- Fehler-Analyse (welche Zeichen verwechselt wurden) -->
+      <div class="bg-stone-100/90 border border-stone-800/70 p-4 sm:p-5 mb-4">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-800">
+            Vertippte Zeichen (Soll → Eingabe)
+          </h3>
+          <span id="res-mistake-summary" class="text-xs font-mono-prompt text-stone-600">Keine Verwechslungen</span>
+        </div>
+        <div id="res-mistake-list" class="flex flex-wrap gap-2 text-xs font-mono-prompt">
+          <span class="text-stone-600 italic">Alle Zeichen auf Anhieb richtig getroffen.</span>
+        </div>
+      </div>
+
+      <!-- Protokoll der ausgelösten Störgeräusche -->
+      <div class="bg-stone-100/90 border border-stone-800/70 p-4 sm:p-5 mb-7">
+        <div class="flex items-center justify-between mb-2">
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-800">
+            Ausgelöste Störgeräusch-Raritäten
+          </h3>
+          <span id="res-sound-total" class="text-xs font-mono-prompt text-stone-600">0 Auslösungen</span>
+        </div>
+        <div id="res-sound-list" class="flex flex-wrap gap-2 text-xs">
+          <span class="text-stone-600 italic">Fehlerfrei getippt – kein einziges Störgeräusch ausgelöst!</span>
+        </div>
+      </div>
+
+      <!-- Aktionen -->
+      <div class="no-print flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <button
+          id="btn-retry-same"
+          type="button"
+          class="w-full sm:w-auto px-6 py-3 bg-stone-900 hover:bg-stone-800 text-stone-50 font-semibold text-sm border border-stone-900 transition"
+        >
+          Nochmal tippen
+        </button>
+        <button
+          id="btn-print-result"
+          type="button"
+          class="w-full sm:w-auto px-6 py-3 bg-amber-900/15 hover:bg-amber-900/25 text-stone-900 font-semibold text-sm border border-stone-900 transition"
+        >
+          Urkunde drucken
+        </button>
+        <button
+          id="btn-new-text"
+          type="button"
+          class="w-full sm:w-auto px-6 py-3 bg-white hover:bg-stone-200 text-stone-900 font-semibold text-sm border border-stone-900 transition"
+        >
+          Neuen Text eingeben
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. WEB AUDIO API SYNTHESIZER: 20 EINZIGARTIGE STÖRGERÄUSCH-RARITÄTEN
+     * Komplette Offline-Synthese ohne externe Audiodateien (100% stabil).
+     * ============================================================================
+     */
+    class SoundOdditiesEngine {
+      constructor() {
+        this.ctx = null;
+        this.masterGain = null;
+        this.enabled = true;
+        this.volume = 0.65;
+        this.lastIndex = -1;
+        this.noiseBuffer = null;
+
+        this.sounds = [
+          { name: 'Kuh-Muhen (Alpwiese)', fn: (t) => this.playCowMoo(t) },
+          { name: 'Enten-Quaken', fn: (t) => this.playDuckQuack(t) },
+          { name: 'Sommernachts-Grille', fn: (t) => this.playCricket(t) },
+          { name: 'Teich-Frosch', fn: (t) => this.playFrog(t) },
+          { name: 'Kuckucksruf im Wald', fn: (t) => this.playCuckoo(t) },
+          { name: 'Wütende Katze', fn: (t) => this.playAngryCat(t) },
+          { name: 'Schweine-Grunzen', fn: (t) => this.playPigGrunt(t) },
+          { name: 'Presslufthammer', fn: (t) => this.playJackhammer(t) },
+          { name: 'Dampflok-Pfeife', fn: (t) => this.playSteamTrain(t) },
+          { name: 'Fabriksirene (Schichtende)', fn: (t) => this.playFactorySiren(t) },
+          { name: 'Schmiede-Amboss', fn: (t) => this.playAnvil(t) },
+          { name: 'LKW-Rückfahrpiepser', fn: (t) => this.playTruckReverse(t) },
+          { name: 'Hydraulik-Zischen', fn: (t) => this.playHydraulics(t) },
+          { name: 'Schiffs-Nebelhorn (Rhein)', fn: (t) => this.playFoghorn(t) },
+          { name: 'Retro-Sprungfeder (Boing)', fn: (t) => this.playBoing(t) },
+          { name: 'Kaputte Schallplatte (Scratch)', fn: (t) => this.playVinylScratch(t) },
+          { name: 'UFO-Theremin', fn: (t) => this.playUfoTheremin(t) },
+          { name: 'Klemmende Schreibmaschinen-Klingel', fn: (t) => this.playTypewriterBell(t) },
+          { name: 'Kuckucksuhr-Gong', fn: (t) => this.playClockGong(t) },
+          { name: 'Fallende Messing-Münze', fn: (t) => this.playCoinDrop(t) }
+        ];
+      }
+
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+          this.masterGain = this.ctx.createGain();
+          this.masterGain.gain.value = this.enabled ? this.volume : 0;
+          this.masterGain.connect(this.ctx.destination);
+          this.noiseBuffer = this.createNoiseBuffer();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      setEnabled(flag) {
+        this.enabled = Boolean(flag);
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setValueAtTime(this.enabled ? this.volume : 0, this.ctx.currentTime);
+        }
+      }
+
+      setVolume(val) {
+        this.volume = Math.max(0, Math.min(1, val));
+        if (this.masterGain && this.ctx) {
+          this.masterGain.gain.setValueAtTime(this.enabled ? this.volume : 0, this.ctx.currentTime);
+        }
+      }
+
+      createNoiseBuffer() {
+        const bufferSize = this.ctx.sampleRate * 2;
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = Math.random() * 2 - 1;
+        }
+        return buffer;
+      }
+
+      playRandom() {
+        if (!this.enabled || this.volume <= 0.01) {
+          return 'Stummgeschaltet';
+        }
+        this.ensureContext();
+        let idx = Math.floor(Math.random() * this.sounds.length);
+        if (idx === this.lastIndex && this.sounds.length > 1) {
+          idx = (idx + 1 + Math.floor(Math.random() * (this.sounds.length - 1))) % this.sounds.length;
+        }
+        this.lastIndex = idx;
+        const chosen = this.sounds[idx];
+        try {
+          chosen.fn(this.ctx.currentTime);
+        } catch (err) {
+          console.warn('Audio-Synthese Hinweis:', err);
+        }
+        return chosen.name;
+      }
+
+      playCowMoo(t) {
+        const osc = this.ctx.createOscillator();
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(98, t);
+        osc.frequency.linearRampToValueAtTime(114, t + 0.25);
+        osc.frequency.exponentialRampToValueAtTime(84, t + 0.85);
+
+        lfo.frequency.value = 5.5;
+        lfoGain.gain.value = 3.5;
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(360, t);
+        filter.frequency.linearRampToValueAtTime(520, t + 0.3);
+        filter.frequency.linearRampToValueAtTime(310, t + 0.85);
+        filter.Q.value = 3.2;
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.55, t + 0.14);
+        gain.gain.setValueAtTime(0.5, t + 0.55);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(t);
+        lfo.start(t);
+        osc.stop(t + 0.92);
+        lfo.stop(t + 0.92);
+      }
+
+      playDuckQuack(t) {
+        [0, 0.22].forEach((offset, i) => {
+          const st = t + offset;
+          const dur = i === 0 ? 0.16 : 0.22;
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(290, st);
+          osc.frequency.exponentialRampToValueAtTime(195, st + dur);
+
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(1150, st);
+          filter.frequency.exponentialRampToValueAtTime(680, st + dur);
+          filter.Q.value = 4.5;
+
+          gain.gain.setValueAtTime(0.001, st);
+          gain.gain.linearRampToValueAtTime(0.55, st + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, st + dur);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(st);
+          osc.stop(st + dur + 0.02);
+        });
+      }
+
+      playCricket(t) {
+        for (let i = 0; i < 4; i++) {
+          const st = t + i * 0.11;
+          const carrier = this.ctx.createOscillator();
+          const mod = this.ctx.createOscillator();
+          const modGain = this.ctx.createGain();
+          const gain = this.ctx.createGain();
+
+          carrier.type = 'sine';
+          carrier.frequency.value = 4350;
+
+          mod.type = 'sine';
+          mod.frequency.value = 48;
+          modGain.gain.value = 320;
+
+          mod.connect(modGain);
+          modGain.connect(carrier.frequency);
+
+          gain.gain.setValueAtTime(0.001, st);
+          gain.gain.linearRampToValueAtTime(0.28, st + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, st + 0.075);
+
+          carrier.connect(gain);
+          gain.connect(this.masterGain);
+
+          carrier.start(st);
+          mod.start(st);
+          carrier.stop(st + 0.08);
+          mod.stop(st + 0.08);
+        }
+      }
+
+      playFrog(t) {
+        const osc = this.ctx.createOscillator();
+        const mod = this.ctx.createOscillator();
+        const modGain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(115, t);
+        osc.frequency.exponentialRampToValueAtTime(165, t + 0.28);
+
+        mod.type = 'square';
+        mod.frequency.value = 28;
+        modGain.gain.value = 35;
+        mod.connect(modGain);
+        modGain.connect(osc.frequency);
+
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(480, t);
+        filter.frequency.exponentialRampToValueAtTime(920, t + 0.26);
+        filter.Q.value = 6.0;
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.55, t + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.34);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(t);
+        mod.start(t);
+        osc.stop(t + 0.36);
+        mod.stop(t + 0.36);
+      }
+
+      playCuckoo(t) {
+        const notes = [
+          { freq: 784, start: 0, dur: 0.16 },
+          { freq: 622.25, start: 0.24, dur: 0.26 }
+        ];
+        notes.forEach((n) => {
+          const st = t + n.start;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(n.freq * 0.97, st);
+          osc.frequency.linearRampToValueAtTime(n.freq, st + 0.03);
+
+          gain.gain.setValueAtTime(0.001, st);
+          gain.gain.linearRampToValueAtTime(0.45, st + 0.025);
+          gain.gain.exponentialRampToValueAtTime(0.001, st + n.dur);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(st);
+          osc.stop(st + n.dur + 0.02);
+        });
+      }
+
+      playAngryCat(t) {
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(420, t);
+        osc.frequency.exponentialRampToValueAtTime(860, t + 0.16);
+        osc.frequency.exponentialRampToValueAtTime(340, t + 0.55);
+
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(1100, t);
+        filter.frequency.exponentialRampToValueAtTime(2100, t + 0.16);
+        filter.frequency.exponentialRampToValueAtTime(900, t + 0.55);
+        filter.Q.value = 5;
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.42, t + 0.07);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.58);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(t);
+        osc.stop(t + 0.6);
+      }
+
+      playPigGrunt(t) {
+        const osc = this.ctx.createOscillator();
+        const mod = this.ctx.createOscillator();
+        const modGain = this.ctx.createGain();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(88, t);
+        osc.frequency.linearRampToValueAtTime(125, t + 0.18);
+        osc.frequency.linearRampToValueAtTime(75, t + 0.36);
+
+        mod.type = 'sawtooth';
+        mod.frequency.value = 34;
+        modGain.gain.value = 42;
+        mod.connect(modGain);
+        modGain.connect(osc.frequency);
+
+        filter.type = 'lowpass';
+        filter.frequency.value = 620;
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.6, t + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(t);
+        mod.start(t);
+        osc.stop(t + 0.4);
+        mod.stop(t + 0.4);
+      }
+
+      playJackhammer(t) {
+        for (let i = 0; i < 9; i++) {
+          const st = t + i * 0.055;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(140, st);
+          osc.frequency.exponentialRampToValueAtTime(42, st + 0.045);
+
+          gain.gain.setValueAtTime(0.45, st);
+          gain.gain.exponentialRampToValueAtTime(0.001, st + 0.048);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(st);
+          osc.stop(st + 0.05);
+        }
+      }
+
+      playSteamTrain(t) {
+        const freqs = [554.37, 659.25, 830.61];
+        freqs.forEach((f) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f * 0.985, t);
+          osc.frequency.linearRampToValueAtTime(f, t + 0.08);
+
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.22, t + 0.06);
+          gain.gain.setValueAtTime(0.2, t + 0.45);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(t);
+          osc.stop(t + 0.67);
+        });
+      }
+
+      // Fabriksirene: Aufheulender und abfallender Zweiklang-Industrieheuler
+      playFactorySiren(t) {
+        [240, 360].forEach((baseFreq) => {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(baseFreq * 0.65, t);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.45, t + 0.35);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.75, t + 0.85);
+
+          filter.type = 'lowpass';
+          filter.frequency.value = 1100;
+
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.24, t + 0.12);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.88);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(t);
+          osc.stop(t + 0.9);
+        });
+      }
+
+      playAnvil(t) {
+        const ratios = [1, 1.414, 2.32, 3.85];
+        const base = 740;
+        ratios.forEach((r, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+          osc.frequency.value = base * r;
+
+          const decay = 0.65 / (idx + 1);
+          gain.gain.setValueAtTime(0.32 / (idx + 1), t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + decay);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(t);
+          osc.stop(t + decay + 0.02);
+        });
+      }
+
+      playTruckReverse(t) {
+        [0, 0.24].forEach((offset) => {
+          const st = t + offset;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = 1040;
+
+          gain.gain.setValueAtTime(0.001, st);
+          gain.gain.linearRampToValueAtTime(0.34, st + 0.01);
+          gain.gain.setValueAtTime(0.34, st + 0.12);
+          gain.gain.linearRampToValueAtTime(0.001, st + 0.14);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+          osc.start(st);
+          osc.stop(st + 0.15);
+        });
+      }
+
+      playHydraulics(t) {
+        const src = this.ctx.createBufferSource();
+        src.buffer = this.noiseBuffer;
+
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(3400, t);
+        filter.frequency.exponentialRampToValueAtTime(1400, t + 0.45);
+        filter.Q.value = 2.8;
+
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.55, t + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+
+        src.start(t);
+        src.stop(t + 0.5);
+      }
+
+      playFoghorn(t) {
+        [65.41, 82.41].forEach((freq) => {
+          const osc = this.ctx.createOscillator();
+          const filter = this.ctx.createBiquadFilter();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, t);
+          osc.frequency.linearRampToValueAtTime(freq * 0.96, t + 0.85);
+
+          filter.type = 'lowpass';
+          filter.frequency.value = 290;
+
+          gain.gain.setValueAtTime(0.001, t);
+          gain.gain.linearRampToValueAtTime(0.38, t + 0.12);
+          gain.gain.setValueAtTime(0.35, t + 0.55);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.9);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(t);
+          osc.stop(t + 0.92);
+        });
+      }
+
+      playBoing(t) {
+        const osc = this.ctx.createOscillator();
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(150, t);
+        osc.frequency.exponentialRampToValueAtTime(490, t + 0.52);
+
+        lfo.type = 'sine';
+        lfo.frequency.value = 18;
+        lfoGain.gain.setValueAtTime(65, t);
+        lfoGain.gain.exponentialRampToValueAtTime(5, t + 0.52);
+
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+
+        gain.gain.setValueAtTime(0.45, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
+
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(t);
+        lfo.start(t);
+        osc.stop(t + 0.56);
+        lfo.stop(t + 0.56);
+      }
+
+      playVinylScratch(t) {
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(320, t);
+        osc.frequency.exponentialRampToValueAtTime(1750, t + 0.08);
+        osc.frequency.exponentialRampToValueAtTime(210, t + 0.18);
+        osc.frequency.exponentialRampToValueAtTime(1420, t + 0.27);
+        osc.frequency.exponentialRampToValueAtTime(140, t + 0.36);
+
+        filter.type = 'bandpass';
+        filter.frequency.value = 1200;
+        filter.Q.value = 2.2;
+
+        gain.gain.setValueAtTime(0.42, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.38);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(t);
+        osc.stop(t + 0.4);
+      }
+
+      playUfoTheremin(t) {
+        const osc = this.ctx.createOscillator();
+        const lfo = this.ctx.createOscillator();
+        const lfoGain = this.ctx.createGain();
+        const gain = this.ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(620, t);
+        osc.frequency.exponentialRampToValueAtTime(1180, t + 0.28);
+        osc.frequency.exponentialRampToValueAtTime(540, t + 0.62);
+
+        lfo.frequency.value = 11;
+        lfoGain.gain.value = 55;
+        lfo.connect(lfoGain);
+        lfoGain.connect(osc.frequency);
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.35, t + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+
+        osc.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc.start(t);
+        lfo.start(t);
+        osc.stop(t + 0.67);
+        lfo.stop(t + 0.67);
+      }
+
+      playTypewriterBell(t) {
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'sine';
+        osc1.frequency.value = 2380;
+        osc2.frequency.value = 3590;
+
+        gain.gain.setValueAtTime(0.42, t);
+        gain.gain.exponentialRampToValueAtTime(0.04, t + 0.14);
+        gain.gain.setValueAtTime(0.18, t + 0.16);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+
+        osc1.connect(gain);
+        osc2.connect(gain);
+        gain.connect(this.masterGain);
+
+        osc1.start(t);
+        osc2.start(t);
+        osc1.stop(t + 0.37);
+        osc2.stop(t + 0.37);
+      }
+
+      playClockGong(t) {
+        [196.0, 293.66, 587.33].forEach((freq, idx) => {
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+
+          const dur = 1.05 - idx * 0.22;
+          gain.gain.setValueAtTime(0.36 / (idx + 1), t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(t);
+          osc.stop(t + dur + 0.02);
+        });
+      }
+
+      // Fallende Messing-Münze: Mehrfaches schnelles Aufprallen auf Holzplatte
+      playCoinDrop(t) {
+        const bounces = [0, 0.11, 0.19, 0.25, 0.29];
+        bounces.forEach((offset, idx) => {
+          const st = t + offset;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(2650 + idx * 180, st);
+          osc.frequency.exponentialRampToValueAtTime(1920, st + 0.06);
+
+          const amp = 0.36 * Math.pow(0.75, idx);
+          gain.gain.setValueAtTime(amp, st);
+          gain.gain.exponentialRampToValueAtTime(0.001, st + 0.065);
+
+          osc.connect(gain);
+          gain.connect(this.masterGain);
+
+          osc.start(st);
+          osc.stop(st + 0.07);
+        });
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 2. ADAPTIVE SPRACHAUSGABE (WEB SPEECH API)
+     * ============================================================================
+     */
+    class AdaptiveDictation {
+      constructor() {
+        this.supported = 'speechSynthesis' in window;
+        this.enabled = true;
+        this.baseRate = 1.0;
+        this.selectedVoiceURI = '';
+        this.voices = [];
+        this.lastSpokenWordIndex = -1;
+        this.words = [];
+        this.charToWordMap = [];
+
+        if (this.supported) {
+          this.loadVoices();
+          window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
+        }
+      }
+
+      loadVoices() {
+        if (!this.supported) return;
+        const allVoices = window.speechSynthesis.getVoices();
+        this.voices = allVoices.filter((v) => v.lang && v.lang.toLowerCase().startsWith('de'));
+        this.populateSelect();
+      }
+
+      populateSelect() {
+        const select = document.getElementById('tts-voice');
+        if (!select) return;
+        const currentVal = select.value;
+        select.innerHTML = '';
+
+        if (this.voices.length === 0) {
+          const opt = document.createElement('option');
+          opt.value = '';
+          opt.textContent = 'Systemstandard (Deutsch)';
+          select.appendChild(opt);
+          return;
+        }
+
+        this.voices.forEach((voice) => {
+          const opt = document.createElement('option');
+          opt.value = voice.voiceURI;
+          opt.textContent = `${voice.name} (${voice.lang})`;
+          select.appendChild(opt);
+        });
+
+        if (currentVal && this.voices.some((v) => v.voiceURI === currentVal)) {
+          select.value = currentVal;
+        } else {
+          this.selectedVoiceURI = this.voices[0].voiceURI;
+          select.value = this.selectedVoiceURI;
+        }
+      }
+
+      prepareText(normalizedText) {
+        this.words = [];
+        this.charToWordMap = new Array(normalizedText.length).fill(0);
+        this.lastSpokenWordIndex = -1;
+
+        const regex = /\S+/g;
+        let match;
+        let wordIdx = 0;
+
+        while ((match = regex.exec(normalizedText)) !== null) {
+          const start = match.index;
+          const end = start + match[0].length;
+          this.words.push({
+            text: match[0],
+            start,
+            end
+          });
+          for (let i = start; i < end; i++) {
+            this.charToWordMap[i] = wordIdx;
+          }
+          if (end < normalizedText.length) {
+            this.charToWordMap[end] = wordIdx;
+          }
+          wordIdx++;
+        }
+      }
+
+      getCurrentWord(charIndex) {
+        if (this.words.length === 0) return '';
+        const wIdx = this.charToWordMap[Math.min(charIndex, this.charToWordMap.length - 1)] || 0;
+        return this.words[wIdx] ? this.words[wIdx].text : '';
+      }
+
+      onCharacterProgress(charIndex, currentCpm, forceRepeat = false) {
+        if (!this.supported || !this.enabled || this.words.length === 0) return;
+        if (charIndex >= this.charToWordMap.length) return;
+
+        const wIdx = this.charToWordMap[charIndex];
+        if (!forceRepeat && wIdx === this.lastSpokenWordIndex) {
+          return;
+        }
+
+        this.lastSpokenWordIndex = wIdx;
+        const wordObj = this.words[wIdx];
+        if (!wordObj) return;
+
+        const speakable = wordObj.text.replace(/^[„"‚'«»()]+|[“"‘'«»(),.;:!?]+$/g, '') || wordObj.text;
+
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(speakable);
+        utter.lang = 'de-DE';
+
+        if (this.selectedVoiceURI) {
+          const found = this.voices.find((v) => v.voiceURI === this.selectedVoiceURI);
+          if (found) utter.voice = found;
+        }
+
+        const speedFactor = currentCpm > 0 ? Math.max(0.85, Math.min(1.65, currentCpm / 165)) : 1.0;
+        utter.rate = Math.max(0.65, Math.min(1.9, this.baseRate * speedFactor));
+        utter.pitch = 1.0;
+
+        window.speechSynthesis.speak(utter);
+      }
+
+      stop() {
+        if (this.supported) {
+          window.speechSynthesis.cancel();
+        }
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 3. HAUPTSTEUERUNG: TELEPROMPTER, TEXTVERWALTUNG & AUSWERTUNG
+     * ============================================================================
+     */
+    const STORAGE_KEY_CUSTOM_TEXTS = 'erlenstraesschen_klasse6_custom_texts_v1';
+
+    // Falls diese Datei mit einem fest eingebauten Text exportiert wurde, steht er hier:
+    const EMBEDDED_DEFAULT_TEXT = ``;
+
+    const PRESET_TEXTS = {
+      klasse6:
+        'Am Morgen treffen wir uns im Schulhaus Erlensträsschen. Mit ruhigen Händen legen wir beide Zeigefinger auf die Grundstellung und schreiben konzentriert Zeile für Zeile.',
+      basel:
+        'Auf dem Rhein ziehen die Basler Fähren lautlos von einem Ufer zum anderen. Wer gleichmässig und ohne Hast tippt, findet schon bald seinen eigenen, sicheren Rhythmus.',
+      sonderzeichen:
+        'Übung macht den Meister: Äpfel, Öl und Übermut gehören ebenso dazu wie Fragen, Ausrufezeichen und Gedankenstriche – alles gelingt Schritt für Schritt!'
+    };
+
+    const soundEngine = new SoundOdditiesEngine();
+    const dictation = new AdaptiveDictation();
+
+    const state = {
+      mode: 'setup',
+      sourceText: '',
+      currentIndex: 0,
+      totalKeystrokes: 0,
+      errorCount: 0,
+      startTime: null,
+      endTime: null,
+      timerInterval: null,
+      animFrameId: null,
+      charElements: [],
+      charCenters: [],
+      currentScrollX: 0,
+      targetScrollX: 0,
+      recentTimestamps: [],
+      triggeredSounds: {},
+      mistakesMap: {}
+    };
+
+    // DOM-Referenzen
+    const elViewSetup = document.getElementById('view-setup');
+    const elViewTyping = document.getElementById('view-typing');
+    const elViewResults = document.getElementById('view-results');
+
+    const elInputSource = document.getElementById('input-source-text');
+    const elSetupCharCount = document.getElementById('setup-char-count');
+    const elSetupMessage = document.getElementById('setup-message');
+
+    const elTeleprompterBox = document.getElementById('teleprompter-box');
+    const elTeleprompterTrack = document.getElementById('teleprompter-track');
+    const elReadHead = document.getElementById('read-head');
+    const elHiddenTyper = document.getElementById('hidden-typer');
+
+    const elLiveTime = document.getElementById('live-time');
+    const elLiveCpm = document.getElementById('live-cpm');
+    const elLiveErrors = document.getElementById('live-errors');
+    const elLiveProgress = document.getElementById('live-progress');
+    const elProgressFill = document.getElementById('progress-bar-fill');
+    const elCurrentWord = document.getElementById('current-word-display');
+    const elNextCharHint = document.getElementById('next-char-hint');
+    const elFocusIndicator = document.getElementById('focus-indicator');
+    const elFocusStatus = document.getElementById('focus-status-text');
+
+    const elSoundToast = document.getElementById('sound-toast');
+    const elSoundToastText = document.getElementById('sound-toast-text');
+    let toastTimeout = null;
+
+    function showSetupNotice(msg) {
+      elSetupMessage.textContent = msg;
+      elSetupMessage.classList.remove('hidden');
+    }
+
+    function hideSetupNotice() {
+      elSetupMessage.classList.add('hidden');
+    }
+
+    function showSoundToast(soundName) {
+      elSoundToastText.textContent = `Geräusch: ${soundName}`;
+      elSoundToast.classList.remove('opacity-0');
+      elSoundToast.classList.add('opacity-100');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        elSoundToast.classList.remove('opacity-100');
+        elSoundToast.classList.add('opacity-0');
+      }, 2400);
+    }
+
+    function normalizePracticeText(raw) {
+      return raw
+        .replace(/\r\n|\r|\n/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function formatDuration(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+    }
+
+    function calculateInstantCpm() {
+      const now = performance.now();
+      state.recentTimestamps = state.recentTimestamps.filter((ts) => now - ts <= 8000);
+      if (state.recentTimestamps.length >= 2) {
+        const spanMs = now - state.recentTimestamps[0];
+        if (spanMs > 250) {
+          return Math.round(((state.recentTimestamps.length - 1) / spanMs) * 60000);
+        }
+      }
+      if (state.startTime && state.currentIndex > 0) {
+        const elapsed = now - state.startTime;
+        if (elapsed > 500) {
+          return Math.round((state.currentIndex / elapsed) * 60000);
+        }
+      }
+      return 0;
+    }
+
+    function switchMode(newMode) {
+      state.mode = newMode;
+      elViewSetup.classList.toggle('hidden', newMode !== 'setup');
+      elViewTyping.classList.toggle('hidden', newMode !== 'typing');
+      elViewResults.classList.toggle('hidden', newMode !== 'results');
+    }
+
+    function buildTeleprompterTrack(text) {
+      elTeleprompterTrack.innerHTML = '';
+      state.charElements = [];
+      state.charCenters = [];
+
+      const fragment = document.createDocumentFragment();
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const span = document.createElement('span');
+        span.className = 'tp-char';
+        if (ch === ' ') {
+          span.textContent = '·';
+          span.classList.add('space-symbol');
+        } else {
+          span.textContent = ch;
+        }
+        if (i === 0) {
+          span.classList.add('current');
+        }
+        fragment.appendChild(span);
+        state.charElements.push(span);
+      }
+
+      elTeleprompterTrack.appendChild(fragment);
+      measureCharacterCenters();
+    }
+
+    function measureCharacterCenters() {
+      state.charCenters = state.charElements.map((el) => el.offsetLeft + el.offsetWidth / 2);
+      updateTargetScroll(true);
+    }
+
+    function updateTargetScroll(immediate = false) {
+      const boxWidth = elTeleprompterBox.clientWidth;
+      const centerViewport = boxWidth / 2;
+      const idx = Math.min(state.currentIndex, state.charCenters.length - 1);
+      const charCenter = state.charCenters[idx] || 0;
+
+      state.targetScrollX = centerViewport - charCenter;
+      if (immediate) {
+        state.currentScrollX = state.targetScrollX;
+        elTeleprompterTrack.style.transform = `translate3d(${state.currentScrollX}px, -50%, 0)`;
+      }
+    }
+
+    function startTeleprompterLoop() {
+      cancelAnimationFrame(state.animFrameId);
+
+      const tick = () => {
+        if (state.mode !== 'typing') return;
+
+        const diff = state.targetScrollX - state.currentScrollX;
+        if (Math.abs(diff) > 0.15) {
+          const cpm = calculateInstantCpm();
+          const responsiveness = Math.min(0.36, Math.max(0.14, 0.14 + (cpm / 400) * 0.18));
+          state.currentScrollX += diff * responsiveness;
+          elTeleprompterTrack.style.transform = `translate3d(${state.currentScrollX.toFixed(2)}px, -50%, 0)`;
+        }
+
+        state.animFrameId = requestAnimationFrame(tick);
+      };
+
+      state.animFrameId = requestAnimationFrame(tick);
+    }
+
+    function updateTypingIndicators() {
+      const len = state.sourceText.length;
+      const pct = len > 0 ? Math.round((state.currentIndex / len) * 100) : 0;
+
+      elLiveErrors.textContent = String(state.errorCount);
+      elLiveProgress.textContent = `${pct}%`;
+      elProgressFill.style.width = `${pct}%`;
+
+      if (state.currentIndex < len) {
+        const nextChar = state.sourceText[state.currentIndex];
+        elNextCharHint.textContent = nextChar === ' ' ? 'Leertaste' : nextChar;
+        elCurrentWord.textContent = dictation.getCurrentWord(state.currentIndex);
+      } else {
+        elNextCharHint.textContent = 'Fertig';
+      }
+    }
+
+    function startExercise() {
+      const normalized = normalizePracticeText(elInputSource.value);
+      if (!normalized || normalized.length < 3) {
+        showSetupNotice('Bitte gib zuerst einen Übungstext mit mindestens 3 Zeichen ein.');
+        elInputSource.focus();
+        return;
+      }
+      hideSetupNotice();
+
+      state.sourceText = normalized;
+      state.currentIndex = 0;
+      state.totalKeystrokes = 0;
+      state.errorCount = 0;
+      state.startTime = null;
+      state.endTime = null;
+      state.recentTimestamps = [];
+      state.triggeredSounds = {};
+      state.mistakesMap = {};
+
+      dictation.prepareText(normalized);
+      switchMode('typing');
+      buildTeleprompterTrack(normalized);
+      updateTypingIndicators();
+
+      elLiveTime.textContent = '00:00';
+      elLiveCpm.innerHTML = '0 <span class="text-xs font-normal text-stone-600">APM</span>';
+
+      clearInterval(state.timerInterval);
+      state.timerInterval = setInterval(() => {
+        if (state.mode !== 'typing' || !state.startTime) return;
+        const elapsed = performance.now() - state.startTime;
+        elLiveTime.textContent = formatDuration(elapsed);
+        const avgCpm = elapsed > 400 ? Math.round((state.currentIndex / elapsed) * 60000) : 0;
+        elLiveCpm.innerHTML = `${avgCpm} <span class="text-xs font-normal text-stone-600">APM</span>`;
+      }, 250);
+
+      startTeleprompterLoop();
+      focusTyperInput();
+
+      setTimeout(() => {
+        if (state.mode === 'typing') {
+          dictation.onCharacterProgress(0, 0, true);
+        }
+      }, 180);
+    }
+
+    function formatDisplayChar(ch) {
+      return ch === ' ' ? '␣' : ch;
+    }
+
+    function handleTypedCharacter(typedChar) {
+      if (state.mode !== 'typing') return;
+      if (!typedChar || typedChar.length !== 1) return;
+
+      const now = performance.now();
+      if (!state.startTime) {
+        state.startTime = now;
+      }
+
+      state.totalKeystrokes++;
+      const expectedChar = state.sourceText[state.currentIndex];
+
+      if (typedChar === expectedChar) {
+        state.recentTimestamps.push(now);
+
+        const prevEl = state.charElements[state.currentIndex];
+        if (prevEl) {
+          prevEl.classList.remove('current');
+          prevEl.classList.add('typed');
+        }
+
+        state.currentIndex++;
+
+        if (state.currentIndex >= state.sourceText.length) {
+          finishExercise();
+          return;
+        }
+
+        const nextEl = state.charElements[state.currentIndex];
+        if (nextEl) {
+          nextEl.classList.add('current');
+        }
+
+        updateTargetScroll(false);
+        updateTypingIndicators();
+
+        const instantCpm = calculateInstantCpm();
+        dictation.onCharacterProgress(state.currentIndex, instantCpm, false);
+      } else {
+        state.errorCount++;
+        const pairKey = `${formatDisplayChar(expectedChar)} → ${formatDisplayChar(typedChar)}`;
+        state.mistakesMap[pairKey] = (state.mistakesMap[pairKey] || 0) + 1;
+
+        updateTypingIndicators();
+
+        const soundName = soundEngine.playRandom();
+        if (soundName !== 'Stummgeschaltet') {
+          state.triggeredSounds[soundName] = (state.triggeredSounds[soundName] || 0) + 1;
+          showSoundToast(soundName);
+        }
+
+        elReadHead.classList.remove('shake-error');
+        void elReadHead.offsetWidth;
+        elReadHead.classList.add('shake-error');
+      }
+    }
+
+    function finishExercise() {
+      state.endTime = performance.now();
+      clearInterval(state.timerInterval);
+      cancelAnimationFrame(state.animFrameId);
+      dictation.stop();
+
+      const durationMs = Math.max(500, state.endTime - (state.startTime || state.endTime));
+      const minutes = durationMs / 60000;
+      const correctChars = state.sourceText.length;
+      const cpm = Math.round(correctChars / minutes);
+      const wpm = Math.round(cpm / 5);
+      const accuracy = state.totalKeystrokes > 0
+        ? Math.max(0, Math.round((correctChars / state.totalKeystrokes) * 100))
+        : 100;
+
+      document.getElementById('res-time').textContent = formatDuration(durationMs);
+      document.getElementById('res-cpm').textContent = String(cpm);
+      document.getElementById('res-wpm').textContent = `APM (${wpm} WPM)`;
+      document.getElementById('res-strokes-errors').textContent = `${state.totalKeystrokes} / ${state.errorCount}`;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+
+      // Verwechselte Zeichen auflisten
+      const mistakeEntries = Object.entries(state.mistakesMap).sort((a, b) => b[1] - a[1]);
+      const elMistakeSummary = document.getElementById('res-mistake-summary');
+      const elMistakeList = document.getElementById('res-mistake-list');
+
+      elMistakeSummary.textContent = `${state.errorCount} Fehler total`;
+      elMistakeList.innerHTML = '';
+
+      if (mistakeEntries.length === 0) {
+        const span = document.createElement('span');
+        span.className = 'text-stone-600 italic font-sans';
+        span.textContent = 'Alle Zeichen auf Anhieb richtig getroffen.';
+        elMistakeList.appendChild(span);
+      } else {
+        mistakeEntries.forEach(([pair, count]) => {
+          const badge = document.createElement('span');
+          badge.className = 'px-2.5 py-1 bg-white border border-stone-800 text-stone-900 font-semibold';
+          badge.textContent = count > 1 ? `${pair} (${count}×)` : pair;
+          elMistakeList.appendChild(badge);
+        });
+      }
+
+      // Ausgelöste Geräusche auflisten
+      const soundEntries = Object.entries(state.triggeredSounds).sort((a, b) => b[1] - a[1]);
+      const elSoundTotal = document.getElementById('res-sound-total');
+      const elSoundList = document.getElementById('res-sound-list');
+
+      const totalTriggered = soundEntries.reduce((acc, [, c]) => acc + c, 0);
+      elSoundTotal.textContent = `${totalTriggered} Auslösungen`;
+      elSoundList.innerHTML = '';
+
+      if (soundEntries.length === 0) {
+        const span = document.createElement('span');
+        span.className = 'text-stone-600 italic';
+        span.textContent = 'Keine Störgeräusche ausgelöst.';
+        elSoundList.appendChild(span);
+      } else {
+        soundEntries.forEach(([name, count]) => {
+          const badge = document.createElement('span');
+          badge.className = 'px-2.5 py-1 bg-white border border-stone-800 text-stone-900 font-medium';
+          badge.textContent = count > 1 ? `${name} (${count}×)` : name;
+          elSoundList.appendChild(badge);
+        });
+      }
+
+      switchMode('results');
+    }
+
+    function focusTyperInput() {
+      if (state.mode === 'typing') {
+        elHiddenTyper.value = '';
+        elHiddenTyper.focus({ preventScroll: true });
+      }
+    }
+
+    /**
+     * ============================================================================
+     * 4. TEXTVERWALTUNG (LOCALSTORAGE, .TXT IMPORT & EIGENSTÄNDIGER HTML-EXPORT)
+     * ============================================================================
+     */
+    function loadCustomTexts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CUSTOM_TEXTS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomTexts(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY_CUSTOM_TEXTS, JSON.stringify(list));
+      } catch (e) {
+        showSetupNotice('Hinweis: Der Browser-Speicher ist blockiert, der Text bleibt aber für diese Sitzung aktiv.');
+      }
+    }
+
+    function renderSavedTexts() {
+      const list = loadCustomTexts();
+      const container = document.getElementById('saved-texts-container');
+      const listEl = document.getElementById('saved-texts-list');
+      listEl.innerHTML = '';
+
+      if (list.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      list.forEach((item, idx) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'inline-flex items-stretch border border-stone-800 bg-white';
+
+        const loadBtn = document.createElement('button');
+        loadBtn.type = 'button';
+        loadBtn.className = 'px-2.5 py-1 text-xs font-medium text-stone-900 hover:bg-stone-200 transition';
+        loadBtn.textContent = item.title;
+        loadBtn.title = item.text.slice(0, 80) + (item.text.length > 80 ? '...' : '');
+        loadBtn.addEventListener('click', () => {
+          elInputSource.value = item.text;
+          updateSetupCharCount();
+          hideSetupNotice();
+        });
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'px-2 py-1 text-xs font-bold text-red-900 hover:bg-red-950/10 border-l border-stone-800 transition';
+        delBtn.textContent = '×';
+        delBtn.title = 'Gespeicherte Übung löschen';
+        delBtn.addEventListener('click', () => {
+          const current = loadCustomTexts();
+          current.splice(idx, 1);
+          saveCustomTexts(current);
+          renderSavedTexts();
+        });
+
+        wrapper.appendChild(loadBtn);
+        wrapper.appendChild(delBtn);
+        listEl.appendChild(wrapper);
+      });
+    }
+
+    function updateSetupCharCount() {
+      const norm = normalizePracticeText(elInputSource.value);
+      elSetupCharCount.textContent = `${norm.length} Zeichen`;
+    }
+
+    // Exportiert die aktuelle HTML-Seite mit dem eingegebenen Text als Standardvorgabe
+    function exportStandaloneHtmlWithText() {
+      const rawText = elInputSource.value.trim();
+      if (normalizePracticeText(rawText).length < 3) {
+        showSetupNotice('Bitte gib zuerst einen Übungstext ein, bevor du die fertige HTML-Datei herunterlädst.');
+        return;
+      }
+
+      const escapedForTemplate = rawText
+        .replace(/\\/g, '\\\\')
+        .replace(/`/g, '\\`')
+        .replace(/\$\{/g, '\\${');
+
+      const docHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const updatedHtml = docHtml.replace(
+        /const EMBEDDED_DEFAULT_TEXT = `[\s\S]*?`;/,
+        `const EMBEDDED_DEFAULT_TEXT = \`${escapedForTemplate}\`;`
+      );
+
+      const blob = new Blob([updatedHtml], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const titleSlug = (document.getElementById('custom-title-input').value.trim() || 'uebung')
+        .toLowerCase()
+        .replace(/[^a-z0-9äöü]+/g, '_')
+        .replace(/^_|_$/g, '');
+
+      a.href = url;
+      a.download = `tipp_atelier_erlenstraesschen_${titleSlug || 'klasse6'}.html`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showSetupNotice('Fertige HTML-Datei mit deinem Text wurde heruntergeladen.');
+    }
+
+    /**
+     * ============================================================================
+     * 5. EVENT-LISTENER & ROBUSTE TASTATUR-ERFASSUNG
+     * ============================================================================
+     */
+    elInputSource.value = EMBEDDED_DEFAULT_TEXT.trim() || PRESET_TEXTS.klasse6;
+    updateSetupCharCount();
+    renderSavedTexts();
+
+    elInputSource.addEventListener('input', () => {
+      updateSetupCharCount();
+      hideSetupNotice();
+    });
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-preset');
+        if (PRESET_TEXTS[key]) {
+          elInputSource.value = PRESET_TEXTS[key];
+          updateSetupCharCount();
+          hideSetupNotice();
+        }
+      });
+    });
+
+    // .txt-Datei einlesen
+    document.getElementById('file-import-txt').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        elInputSource.value = String(ev.target.result || '');
+        updateSetupCharCount();
+        hideSetupNotice();
+      };
+      reader.readAsText(file, 'UTF-8');
+      e.target.value = '';
+    });
+
+    document.getElementById('btn-clear-text').addEventListener('click', () => {
+      elInputSource.value = '';
+      updateSetupCharCount();
+      elInputSource.focus();
+    });
+
+    document.getElementById('btn-save-custom').addEventListener('click', () => {
+      const text = elInputSource.value.trim();
+      if (normalizePracticeText(text).length < 3) {
+        showSetupNotice('Bitte gib zuerst einen Text mit mindestens 3 Zeichen ein.');
+        return;
+      }
+      const titleInput = document.getElementById('custom-title-input');
+      const title = titleInput.value.trim() || `Übung ${loadCustomTexts().length + 1}`;
+      const list = loadCustomTexts();
+      list.unshift({ title, text });
+      saveCustomTexts(list);
+      titleInput.value = '';
+      renderSavedTexts();
+      showSetupNotice(`Übung „${title}“ wurde im Browser gespeichert.`);
+    });
+
+    document.getElementById('btn-export-html').addEventListener('click', exportStandaloneHtmlWithText);
+
+    // Audio & Störgeräusche Steuerung
+    const elNoiseEnabled = document.getElementById('noise-enabled');
+    const elNoiseVolume = document.getElementById('noise-volume');
+    const elNoiseVolumeLabel = document.getElementById('noise-volume-label');
+
+    elNoiseEnabled.addEventListener('change', (e) => {
+      soundEngine.setEnabled(e.target.checked);
+    });
+
+    elNoiseVolume.addEventListener('input', () => {
+      const val = parseFloat(elNoiseVolume.value);
+      soundEngine.setVolume(val);
+      elNoiseVolumeLabel.textContent = `${Math.round(val * 100)}%`;
+    });
+
+    document.getElementById('btn-test-sound').addEventListener('click', () => {
+      const name = soundEngine.playRandom();
+      showSoundToast(name);
+      if (state.mode === 'typing') {
+        focusTyperInput();
+      }
+    });
+
+    // Sprachausgabe-Steuerung im Setup
+    document.getElementById('tts-enabled').addEventListener('change', (e) => {
+      dictation.enabled = e.target.checked;
+    });
+
+    document.getElementById('tts-voice').addEventListener('change', (e) => {
+      dictation.selectedVoiceURI = e.target.value;
+    });
+
+    const elTtsRate = document.getElementById('tts-base-rate');
+    const elTtsRateLabel = document.getElementById('tts-rate-label');
+    elTtsRate.addEventListener('input', () => {
+      const r = parseFloat(elTtsRate.value);
+      dictation.baseRate = r;
+      elTtsRateLabel.textContent = `${r.toFixed(2).replace(/\.00$/, '.0')}x`;
+    });
+
+    // Start, Abbruch, Wiederholen, Drucken & Ergebnis-Buttons
+    document.getElementById('btn-start-exercise').addEventListener('click', () => {
+      soundEngine.ensureContext();
+      startExercise();
+    });
+
+    document.getElementById('btn-abort-exercise').addEventListener('click', () => {
+      clearInterval(state.timerInterval);
+      cancelAnimationFrame(state.animFrameId);
+      dictation.stop();
+      switchMode('setup');
+    });
+
+    document.getElementById('btn-repeat-word').addEventListener('click', () => {
+      dictation.onCharacterProgress(state.currentIndex, calculateInstantCpm(), true);
+      focusTyperInput();
+    });
+
+    document.getElementById('btn-retry-same').addEventListener('click', () => {
+      startExercise();
+    });
+
+    document.getElementById('btn-print-result').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('btn-new-text').addEventListener('click', () => {
+      switchMode('setup');
+      elInputSource.focus();
+    });
+
+    elTeleprompterBox.addEventListener('click', focusTyperInput);
+    elViewTyping.addEventListener('click', (e) => {
+      if (e.target.tagName !== 'BUTTON') {
+        focusTyperInput();
+      }
+    });
+
+    elHiddenTyper.addEventListener('focus', () => {
+      elFocusIndicator.className = 'w-2.5 h-2.5 bg-emerald-800 inline-block';
+      elFocusStatus.textContent = 'Tastatur aktiv – tippe das Zeichen im roten Lesekopf.';
+    });
+
+    elHiddenTyper.addEventListener('blur', () => {
+      if (state.mode === 'typing') {
+        elFocusIndicator.className = 'w-2.5 h-2.5 bg-amber-600 inline-block';
+        elFocusStatus.textContent = 'Pausiert – klicke auf den Teleprompter, um weiterzutippen.';
+      }
+    });
+
+    let isComposing = false;
+    elHiddenTyper.addEventListener('compositionstart', () => {
+      isComposing = true;
+    });
+
+    elHiddenTyper.addEventListener('compositionend', (e) => {
+      isComposing = false;
+      const val = e.data || elHiddenTyper.value;
+      elHiddenTyper.value = '';
+      if (val) {
+        for (const ch of val) {
+          handleTypedCharacter(ch);
+        }
+      }
+    });
+
+    elHiddenTyper.addEventListener('input', () => {
+      if (isComposing) return;
+      const val = elHiddenTyper.value;
+      elHiddenTyper.value = '';
+      if (val) {
+        for (const ch of val) {
+          handleTypedCharacter(ch);
+        }
+      }
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (state.mode !== 'typing') return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (document.activeElement !== elHiddenTyper) {
+        focusTyperInput();
+        if (e.key && e.key.length === 1) {
+          e.preventDefault();
+          handleTypedCharacter(e.key);
+        }
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (state.mode === 'typing' && state.charElements.length > 0) {
+        measureCharacterCenters();
+      }
+    });
+  </script>
+</body>
+</html>
