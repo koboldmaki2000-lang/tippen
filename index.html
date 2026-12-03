@@ -34,7 +34,6 @@
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink-primary);
       background-color: #dad4c4;
-      /* Hochauflösendes Original-Streifenpapier ohne Weichzeichner */
       background-image: url('Striped-Texture-OldDesignShop.jpg');
       background-size: 680px auto;
       background-repeat: repeat;
@@ -50,7 +49,6 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Kantige Pergament-/Papier-Karten mit präzisen 1px-Linien */
     .paper-card {
       background: var(--bg-paper);
       border: 1px solid var(--border-crisp);
@@ -67,7 +65,6 @@
         inset 0 0 0 4px rgba(166, 132, 70, 0.22);
     }
 
-    /* Freigestelltes Medaillon-Logo ohne hellgrauen Studio-Rand */
     .emblem-cutout {
       position: relative;
       display: inline-flex;
@@ -81,7 +78,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      /* Exakter Kreisausschnitt direkt auf der schwarzen Außenkante des Medaillons */
       clip-path: circle(40.8% at 50% 50%);
       -webkit-clip-path: circle(40.8% at 50% 50%);
       transform: scale(1.22);
@@ -89,7 +85,6 @@
       display: block;
     }
 
-    /* Teleprompter-Bühne (strikt kantig) */
     .teleprompter-viewport {
       position: relative;
       width: 100%;
@@ -123,7 +118,6 @@
       background: linear-gradient(to left, rgba(248, 245, 236, 0.98) 15%, rgba(248, 245, 236, 0));
     }
 
-    /* Zentrierter roter Lesekopf */
     .read-head {
       position: absolute;
       left: 50%;
@@ -163,7 +157,6 @@
       border-bottom: 7px solid var(--accent-crimson);
     }
 
-    /* Horizontales Zeichenband */
     .teleprompter-track {
       position: absolute;
       top: 50%;
@@ -220,7 +213,6 @@
       animation: subtleShake 0.28s ease-in-out;
     }
 
-    /* Kantige Range-Slider */
     input[type="range"] {
       accent-color: var(--accent-crimson);
       cursor: pointer;
@@ -234,7 +226,6 @@
       left: -100px;
     }
 
-    /* Druck-Stil für die Urkunde */
     @media print {
       body {
         background: #ffffff !important;
@@ -253,10 +244,8 @@
 </head>
 <body class="flex flex-col min-h-screen selection:bg-stone-300 selection:text-stone-900">
 
-  <!-- Kopfzeile mit freigestelltem Medaillon der Primarschule Erlensträsschen -->
   <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-2">
     <div class="paper-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
-      <!-- Branding -->
       <div class="flex items-center gap-4">
         <div class="emblem-cutout w-16 h-16 sm:w-20 sm:h-20" title="Primarschule Erlensträsschen – Klasse 6 (2026–2027)">
           <img
@@ -275,7 +264,6 @@
         </div>
       </div>
 
-      <!-- Ruhige Audio- & Raritäten-Steuerung (kantig) -->
       <div class="flex flex-wrap items-center gap-3 text-sm">
         <label class="inline-flex items-center gap-2 border border-stone-800 bg-stone-100/90 px-3 py-1.5 cursor-pointer select-none">
           <input id="noise-enabled" type="checkbox" checked class="w-3.5 h-3.5 accent-red-900" />
@@ -311,7 +299,6 @@
       </div>
     </div>
 
-    <!-- Kantige Randnotiz für aktuell abgespieltes Störgeräusch -->
     <div class="h-7 mt-2 flex items-center justify-end">
       <div
         id="sound-toast"
@@ -323,12 +310,9 @@
     </div>
   </header>
 
-  <!-- Hauptbereich -->
   <main class="flex-1 w-full max-w-5xl mx-auto px-4 pb-10 flex flex-col justify-center">
 
-    <!-- ========================================================= -->
-    <!-- MODUS 1: START / LEHRPERSONEN-EINGABE & TEXTVERWALTUNG    -->
-    <!-- ========================================================= -->
+    <!-- MODUS 1: START / LEHRPERSONEN-EINGABE & TEXTVERWALTUNG -->
     <section id="view-setup" class="paper-card p-6 sm:p-8 transition-all">
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5 border-b border-stone-800/40">
         <div>
@@ -336,25 +320,24 @@
             Übungstext &amp; Diktat vorbereiten
           </h2>
           <p class="text-sm text-stone-700 mt-1">
-            Tippe deinen Wunschtext direkt in das Feld unten, kopiere ihn hinein oder lade eine <code>.txt</code>-Datei.
+            Wähle eine Vorlage, tippe deinen Wunschtext ein, kopiere ihn hinein oder lade eine <code>.txt</code>-Datei.
           </p>
         </div>
 
-        <!-- Schweizer Schul-Vorlagen -->
+        <!-- Feste Vorlagen -->
         <div class="flex flex-wrap gap-2">
-          <button type="button" data-preset="klasse6" class="preset-btn px-3 py-1.5 text-xs font-medium border border-stone-800 bg-white hover:bg-stone-200 text-stone-900 transition">
-            Vorlage 1: Erlensträsschen
+          <button type="button" data-preset="weisse_weihnachten" class="preset-btn px-3 py-1.5 text-xs font-medium border border-stone-800 bg-white hover:bg-stone-200 text-stone-900 transition">
+            Vorlage 1: Weisse Weihnachten
           </button>
-          <button type="button" data-preset="basel" class="preset-btn px-3 py-1.5 text-xs font-medium border border-stone-800 bg-white hover:bg-stone-200 text-stone-900 transition">
-            Vorlage 2: Basler Fähre
+          <button type="button" data-preset="damals_dort" class="preset-btn px-3 py-1.5 text-xs font-medium border border-stone-800 bg-white hover:bg-stone-200 text-stone-900 transition">
+            Vorlage 2: Damals &amp; dort
           </button>
-          <button type="button" data-preset="sonderzeichen" class="preset-btn px-3 py-1.5 text-xs font-medium border border-stone-800 bg-white hover:bg-stone-200 text-stone-900 transition">
-            Vorlage 3: Umlaute &amp; Zeichen
+          <button type="button" data-preset="baum" class="preset-btn px-3 py-1.5 text-xs font-medium border border-stone-800 bg-white hover:bg-stone-200 text-stone-900 transition">
+            Vorlage 3: Baum
           </button>
         </div>
       </div>
 
-      <!-- Texteingabefeld + Datei-Import -->
       <div class="mt-5">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
           <label for="input-source-text" class="text-xs font-semibold uppercase tracking-wider text-stone-800">
@@ -380,7 +363,6 @@
         ></textarea>
       </div>
 
-      <!-- Eigene Texte speichern & als fertige Klassen-HTML-Datei herunterladen -->
       <div class="mt-4 bg-stone-100/85 border border-stone-800/60 p-4">
         <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div class="flex flex-wrap items-center gap-2 flex-1">
@@ -412,7 +394,6 @@
           </button>
         </div>
 
-        <!-- Liste der gespeicherten eigenen Texte -->
         <div id="saved-texts-container" class="hidden mt-3 pt-3 border-t border-stone-400/60">
           <span class="block text-[11px] uppercase tracking-wider text-stone-600 font-semibold mb-2">
             Gespeicherte eigene Übungen:
@@ -421,7 +402,6 @@
         </div>
       </div>
 
-      <!-- Sprachausgabe-Einstellungen -->
       <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 bg-stone-100/85 border border-stone-800/60 p-4">
         <div class="flex flex-col justify-between">
           <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
@@ -473,10 +453,8 @@
         </div>
       </div>
 
-      <!-- Status-/Hinweis-Meldung (statt alert) -->
       <div id="setup-message" class="hidden mt-4 px-4 py-2.5 bg-stone-900 text-stone-100 border-l-4 border-amber-500 text-xs font-medium"></div>
 
-      <!-- Start-Button -->
       <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p class="text-xs text-stone-700">
           Grundstellung: Beide Zeigefinger auf <strong class="text-stone-900">F</strong> und <strong class="text-stone-900">J</strong> legen.
@@ -494,11 +472,8 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- MODUS 2: TELEPROMPTER & TIPP-MODUS                        -->
-    <!-- ========================================================= -->
+    <!-- MODUS 2: TELEPROMPTER & TIPP-MODUS -->
     <section id="view-typing" class="hidden paper-card-strong overflow-hidden transition-all">
-      <!-- Obere Statusleiste -->
       <div class="px-6 py-4 bg-stone-100/85 border-b border-stone-800/50 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-5 sm:gap-7">
           <div>
@@ -541,12 +516,10 @@
         </div>
       </div>
 
-      <!-- Fortschrittsbalken -->
       <div class="w-full h-2 bg-stone-200 border-b border-stone-400/50">
         <div id="progress-bar-fill" class="h-full bg-red-900 transition-all duration-150" style="width: 0%"></div>
       </div>
 
-      <!-- Aktuelles Wort als ruhige Orientierungshilfe über dem Band -->
       <div class="px-6 pt-5 pb-3 flex flex-col items-center justify-center text-center">
         <span class="text-[11px] uppercase tracking-widest text-stone-600 mb-1">Aktuelles Wort</span>
         <div id="current-word-display" class="font-serif-school text-2xl sm:text-3xl font-bold text-stone-900 tracking-wide min-h-[2.25rem]">
@@ -554,7 +527,6 @@
         </div>
       </div>
 
-      <!-- Horizontaler Teleprompter -->
       <div id="teleprompter-box" class="teleprompter-viewport cursor-text" title="Klicken zum Fokussieren">
         <div id="read-head" class="read-head">
           <div class="read-head-arrow-top"></div>
@@ -563,7 +535,6 @@
         <div id="teleprompter-track" class="teleprompter-track font-mono-prompt"></div>
       </div>
 
-      <!-- Untere Hinweiszeile & Fokus-Status -->
       <div class="px-6 py-4 bg-stone-100/75 flex flex-wrap items-center justify-between gap-3 text-xs text-stone-700">
         <div class="flex items-center gap-2">
           <span id="focus-indicator" class="w-2.5 h-2.5 bg-emerald-800 inline-block"></span>
@@ -585,11 +556,8 @@
       />
     </section>
 
-    <!-- ========================================================= -->
-    <!-- MODUS 3: AUSWERTUNG / DRUCKBARE URKUNDE                   -->
-    <!-- ========================================================= -->
+    <!-- MODUS 3: AUSWERTUNG / DRUCKBARE URKUNDE -->
     <section id="view-results" class="hidden paper-card-strong p-6 sm:p-10 transition-all">
-      <!-- Urkunden-Kopf mit großem freigestelltem Medaillon-Siegel -->
       <div class="flex flex-col items-center text-center pb-6 border-b border-stone-800/50">
         <div class="emblem-cutout w-28 h-28 sm:w-32 sm:h-32 mb-3">
           <img
@@ -609,7 +577,6 @@
         </p>
       </div>
 
-      <!-- Kennzahlen-Karten (kantig) -->
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 my-7">
         <div class="bg-white/90 border border-stone-800 p-4 text-center">
           <span class="block text-xs uppercase tracking-wider text-stone-600">Benötigte Zeit</span>
@@ -636,7 +603,6 @@
         </div>
       </div>
 
-      <!-- Fehler-Analyse (welche Zeichen verwechselt wurden) -->
       <div class="bg-stone-100/90 border border-stone-800/70 p-4 sm:p-5 mb-4">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-800">
@@ -649,7 +615,6 @@
         </div>
       </div>
 
-      <!-- Protokoll der ausgelösten Störgeräusche -->
       <div class="bg-stone-100/90 border border-stone-800/70 p-4 sm:p-5 mb-7">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-800">
@@ -662,7 +627,6 @@
         </div>
       </div>
 
-      <!-- Aktionen -->
       <div class="no-print flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
         <button
           id="btn-retry-same"
@@ -691,12 +655,6 @@
   </main>
 
   <script>
-    /**
-     * ============================================================================
-     * 1. WEB AUDIO API SYNTHESIZER: 20 EINZIGARTIGE STÖRGERÄUSCH-RARITÄTEN
-     * Komplette Offline-Synthese ohne externe Audiodateien (100% stabil).
-     * ============================================================================
-     */
     class SoundOdditiesEngine {
       constructor() {
         this.ctx = null;
@@ -1054,7 +1012,6 @@
         });
       }
 
-      // Fabriksirene: Aufheulender und abfallender Zweiklang-Industrieheuler
       playFactorySiren(t) {
         [240, 360].forEach((baseFreq) => {
           const osc = this.ctx.createOscillator();
@@ -1303,7 +1260,6 @@
         });
       }
 
-      // Fallende Messing-Münze: Mehrfaches schnelles Aufprallen auf Holzplatte
       playCoinDrop(t) {
         const bounces = [0, 0.11, 0.19, 0.25, 0.29];
         bounces.forEach((offset, idx) => {
@@ -1328,11 +1284,6 @@
       }
     }
 
-    /**
-     * ============================================================================
-     * 2. ADAPTIVE SPRACHAUSGABE (WEB SPEECH API)
-     * ============================================================================
-     */
     class AdaptiveDictation {
       constructor() {
         this.supported = 'speechSynthesis' in window;
@@ -1457,23 +1408,25 @@
       }
     }
 
-    /**
-     * ============================================================================
-     * 3. HAUPTSTEUERUNG: TELEPROMPTER, TEXTVERWALTUNG & AUSWERTUNG
-     * ============================================================================
-     */
     const STORAGE_KEY_CUSTOM_TEXTS = 'erlenstraesschen_klasse6_custom_texts_v1';
-
-    // Falls diese Datei mit einem fest eingebauten Text exportiert wurde, steht er hier:
     const EMBEDDED_DEFAULT_TEXT = ``;
 
     const PRESET_TEXTS = {
-      klasse6:
-        'Am Morgen treffen wir uns im Schulhaus Erlensträsschen. Mit ruhigen Händen legen wir beide Zeigefinger auf die Grundstellung und schreiben konzentriert Zeile für Zeile.',
-      basel:
-        'Auf dem Rhein ziehen die Basler Fähren lautlos von einem Ufer zum anderen. Wer gleichmässig und ohne Hast tippt, findet schon bald seinen eigenen, sicheren Rhythmus.',
-      sonderzeichen:
-        'Übung macht den Meister: Äpfel, Öl und Übermut gehören ebenso dazu wie Fragen, Ausrufezeichen und Gedankenstriche – alles gelingt Schritt für Schritt!'
+      weisse_weihnachten: `Der Mythos von der weissen Weihnacht
+Für viele Menschen gehört Schnee untrennbar zum Weihnachtsfest. Die Vorstellung von tief verschneiten Strassen und glitzernden Dächern wirkt so selbstverständlich, als sei sie seit Jahrhunderten die Regel gewesen. Ein genauer Blick auf Kulturgeschichte und Klimadaten zeigt jedoch ein anderes Bild. Die feste Erwartung einer weissen Weihnacht geht stark auf amerikanische Popkultur zurück, während Schnee im europäischen Flachland schon immer deutlich unsicherer war als oft angenommen.
+Die Musikindustrie der 1940er bis 1960er Jahre spielte bei dieser Prägung eine zentrale Rolle. Klassiker wie White Christmas, Let It Snow oder Frosty the Snowman entstanden in den Vereinigten Staaten für Filme, Bühnenshows und den wachsenden Plattenmarkt. Später griffen auch Werbung und Fernsehen diese romantischen Winterbilder immer wieder auf. Wenn dieselben Lieder und Filmszenen über Jahrzehnte hinweg jeden Dezember präsent sind, verschmilzt das kulturelle Klischee mit der persönlichen Erinnerung. Irgendwann entsteht der Eindruck, ein echtes Weihnachtsfest müsse zwingend verschneit sein.
+In der klimatischen Realität des europäischen Flachlands sah es jedoch auch in früheren Zeiten oft anders aus. Zwar kam Schnee an den Feiertagen im 19. und frühen 20. Jahrhundert vor der deutlichen Klimaerwärmung öfter vor als heute, besonders in kälteren Jahrzehnten sowie weiter im Osten und Süden. Von einem verlässlichen Dauerzustand konnte im Tiefland dennoch keine Rede sein. Gerade in den westlichen und küstennahen Regionen war eine geschlossene Schneedecke über alle drei Weihnachtstage hinweg schon immer eine Frage des Zufalls. Hinzu kommt ein typisches Wetterphänomen in Mitteleuropa, das sogenannte Weihnachtstauwetter. Dabei führen milde Westwinde rund um den 24. Dezember häufig wärmere Luft heran und lassen bereits gefallenen Schnee wieder schmelzen. In den letzten Jahrzehnten ist die Wahrscheinlichkeit für weisse Weihnachten im Flachland vielerorts auf etwa 10 bis 20 Prozent gesunken. Wirklich hohe Chancen bieten dauerhaft nur die Alpen, die hohen Mittelgebirge und der Norden Europas.
+Dass Städte wie New York oft mit deutlich härteren Wintereinbrüchen verbunden werden als vergleichbare Regionen im europäischen Tiefland, liegt an den unterschiedlichen Klimazonen. Obwohl New York geografisch etwa auf der Höhe von Madrid oder Neapel liegt, herrscht dort ein stark kontinental geprägtes Winterklima. Aus dem weiten Inneren Nordamerikas kann extrem kalte Polarluft fast ungehindert nach Süden bis an die Ostküste vorstossen und dort heftige Schneestürme auslösen. Das europäische Flachland steht hingegen unter dem starken Einfluss des Atlantiks. Die relativ milde Meeresluft mildert den Winter im Tiefland ab und sorgt rund um den Jahreswechsel häufiger für graues, nasses oder mildes Wetter statt für stabilen Frost.
+Die romantische Vorstellung vom tief verschneiten Weihnachtsfest ist somit vor allem ein kulturelles Bild, das durch Musik und Medien über Jahrzehnte verfestigt wurde. Wer im europäischen Flachland lebt, hatte an den Feiertagen schon immer mit wechselhaftem Winterwetter zu tun. Durch den aktuellen Klimawandel wird die weisse Weihnacht im Tiefland nun noch seltener zu erleben sein.`,
+
+      damals_dort: `Weisse Weihnachten und das Wetter im historischen Palästina
+Wer an Weihnachten denkt, hat oft schneebedeckte Landschaften, klirrende Kälte und dicke Wintermäntel vor Augen. Diese romantische Vorstellung steht in einem deutlichen Gegensatz zum historischen Schauplatz der Weihnachtsgeschichte. Bethlehem und Judäa liegen im östlichen Mittelmeerraum, wo rund um den Jahreswechsel völlig andere klimatische Bedingungen herrschen als in Mittel- oder Nordeuropa.
+Vor rund zweitausend Jahren war das Klima in der Region insgesamt sehr ähnlich wie heute, auch wenn kleinere Klimaschwankungen vorkamen. Der Winter in Judäa ist keine Eiseskälte, sondern die klassische Regenzeit. Zwischen November und Februar fällt dort der Grossteil des jährlichen Niederschlags. In höheren Lagen wie rund um Jerusalem und Bethlehem, die etwa siebenhundert bis achthundert Meter über dem Meeresspiegel liegen, kann es im Dezember und Januar zwar empfindlich kühl werden. Nachts sinken die Temperaturen oft auf wenige Grad über dem Gefrierpunkt, gelegentlich tritt leichter Frost auf, und an einzelnen Tagen ist sogar Schneeregen oder kurzer Schneefall möglich. Eine dauerhafte weisse Winterlandschaft wie in den Alpen oder im hohen Norden gab es dort jedoch nicht.
+Viel wahrscheinlicher waren nasse, windige und matschige Verhältnisse. Tagsüber lagen die Temperaturen meist im milden bis kühlen Bereich zwischen acht und fünfzehn Grad, während die Nächte feucht und ungemütlich kalt wurden. Für Reisende, Hirten und einfache Bewohner bedeutete der Winter vor allem Schutz vor Regen, kaltem Wind und durchnässter Kleidung. Warmes Feuer, trockene Unterkünfte und wollene Decken waren überlebenswichtig, nicht aber Schlittenfahrten durch tiefen Pulverschnee.
+Auch die bekannten Details der biblischen Erzählung passen nur bedingt zu einem tiefen europäischen Winter. Dass Hirten nachts mit ihren Herden draussen auf den Feldern blieben, spricht eher für eine mildere Übergangszeit als für klirrenden Frost. Zudem wurde das genaue Geburtsdatum Jesu in der frühen Christenheit erst Jahrhunderte später auf den 25. Dezember festgelegt, unter anderem um bestehende römische Wintersonnenwendfeste abzulösen.
+Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Palästina also nur wenig übrig. Statt glitzernder Schneelandschaften prägten Regen, kühle Nächte, Schlamm und schlichte Schutzräume den Alltag der Menschen. Das Bild der weissen Weihnacht ist eine spätere europäische und nordamerikanische Erfindung, die mit dem tatsächlichen Wetter am Ursprungsort der Geschichte kaum etwas gemeinsam hat.`,
+
+      baum: `Schon vor vielen Jahrtausenden feierten die Menschen auf der Nordhalbkugel die längste Nacht des Jahres. Sie wussten nämlich, dass danach die Tage wieder länger werden und das Licht zurückkehrt. Deshalb holten sie sich im Winter immergrüne Zweige als Zeichen des Lebens in das Haus. Später übernahmen die Christen diesen alten Brauch für ihr Weihnachtsfest. Auch bei uns in der Schweiz stellte man nun ganze Tannenbäume auf und schmückte sie mit Äpfeln und Kerzen. Im neunzehnten Jahrhundert wurde der Brauch in Europa immer bekannter, weil auch Königsfamilien einen Baum im Schloss hatten. Während dem Ersten Weltkrieg bekamen viele Soldaten kleine Bäumchen an die Front geschickt. Als die heimkehrenden Soldaten nach dem Krieg diesen Brauch in ihren Alltag zurückbrachten, wurde der Weihnachtsbaum noch beliebter. Heute steht fast in jedem Wohnzimmer ein geschmückter Baum.`
     };
 
     const soundEngine = new SoundOdditiesEngine();
@@ -1498,7 +1451,6 @@
       mistakesMap: {}
     };
 
-    // DOM-Referenzen
     const elViewSetup = document.getElementById('view-setup');
     const elViewTyping = document.getElementById('view-typing');
     const elViewResults = document.getElementById('view-results');
@@ -1795,7 +1747,6 @@
       document.getElementById('res-strokes-errors').textContent = `${state.totalKeystrokes} / ${state.errorCount}`;
       document.getElementById('res-accuracy').textContent = `${accuracy}%`;
 
-      // Verwechselte Zeichen auflisten
       const mistakeEntries = Object.entries(state.mistakesMap).sort((a, b) => b[1] - a[1]);
       const elMistakeSummary = document.getElementById('res-mistake-summary');
       const elMistakeList = document.getElementById('res-mistake-list');
@@ -1817,7 +1768,6 @@
         });
       }
 
-      // Ausgelöste Geräusche auflisten
       const soundEntries = Object.entries(state.triggeredSounds).sort((a, b) => b[1] - a[1]);
       const elSoundTotal = document.getElementById('res-sound-total');
       const elSoundList = document.getElementById('res-sound-list');
@@ -1850,11 +1800,6 @@
       }
     }
 
-    /**
-     * ============================================================================
-     * 4. TEXTVERWALTUNG (LOCALSTORAGE, .TXT IMPORT & EIGENSTÄNDIGER HTML-EXPORT)
-     * ============================================================================
-     */
     function loadCustomTexts() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY_CUSTOM_TEXTS);
@@ -1922,7 +1867,6 @@
       elSetupCharCount.textContent = `${norm.length} Zeichen`;
     }
 
-    // Exportiert die aktuelle HTML-Seite mit dem eingegebenen Text als Standardvorgabe
     function exportStandaloneHtmlWithText() {
       const rawText = elInputSource.value.trim();
       if (normalizePracticeText(rawText).length < 3) {
@@ -1959,12 +1903,7 @@
       showSetupNotice('Fertige HTML-Datei mit deinem Text wurde heruntergeladen.');
     }
 
-    /**
-     * ============================================================================
-     * 5. EVENT-LISTENER & ROBUSTE TASTATUR-ERFASSUNG
-     * ============================================================================
-     */
-    elInputSource.value = EMBEDDED_DEFAULT_TEXT.trim() || PRESET_TEXTS.klasse6;
+    elInputSource.value = EMBEDDED_DEFAULT_TEXT.trim() || PRESET_TEXTS.weisse_weihnachten;
     updateSetupCharCount();
     renderSavedTexts();
 
@@ -1984,7 +1923,6 @@
       });
     });
 
-    // .txt-Datei einlesen
     document.getElementById('file-import-txt').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -2022,7 +1960,6 @@
 
     document.getElementById('btn-export-html').addEventListener('click', exportStandaloneHtmlWithText);
 
-    // Audio & Störgeräusche Steuerung
     const elNoiseEnabled = document.getElementById('noise-enabled');
     const elNoiseVolume = document.getElementById('noise-volume');
     const elNoiseVolumeLabel = document.getElementById('noise-volume-label');
@@ -2045,7 +1982,6 @@
       }
     });
 
-    // Sprachausgabe-Steuerung im Setup
     document.getElementById('tts-enabled').addEventListener('change', (e) => {
       dictation.enabled = e.target.checked;
     });
@@ -2062,7 +1998,6 @@
       elTtsRateLabel.textContent = `${r.toFixed(2).replace(/\.00$/, '.0')}x`;
     });
 
-    // Start, Abbruch, Wiederholen, Drucken & Ergebnis-Buttons
     document.getElementById('btn-start-exercise').addEventListener('click', () => {
       soundEngine.ensureContext();
       startExercise();
