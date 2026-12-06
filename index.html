@@ -49,6 +49,7 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
+    /* Pergament-Karten mit kantigen 1px-Rahmen */
     .paper-card {
       background: var(--bg-paper);
       border: 1px solid var(--border-crisp);
@@ -85,79 +86,100 @@
       display: block;
     }
 
+    /* Doppelt so hohes Teleprompter-Display (296px) für maximale Übersicht (Weit-Modus) */
     .teleprompter-viewport {
       position: relative;
       width: 100%;
-      height: 148px;
+      min-height: 296px;
       overflow: hidden;
       background: #f8f5ec;
       border-top: 1px solid var(--border-crisp);
       border-bottom: 1px solid var(--border-crisp);
-      box-shadow: inset 0 4px 12px rgba(28, 25, 23, 0.07);
+      box-shadow: inset 0 6px 18px rgba(28, 25, 23, 0.08);
       user-select: none;
+      transition: min-height 0.25s ease;
     }
 
+    /* Kompakt-Modus (1 Zeile, horizontales Laufband) */
+    .teleprompter-viewport.preview-compact {
+      height: 160px;
+      min-height: 160px;
+    }
+
+    /* Dezente Randausblendung nur im Kompakt-Laufband aktiv */
     .teleprompter-viewport::before,
     .teleprompter-viewport::after {
       content: '';
       position: absolute;
       top: 0;
       bottom: 0;
-      width: 14%;
+      width: 0;
       z-index: 15;
       pointer-events: none;
+      transition: width 0.25s ease;
+    }
+
+    .teleprompter-viewport.preview-compact::before,
+    .teleprompter-viewport.preview-compact::after {
+      width: 24%;
     }
 
     .teleprompter-viewport::before {
       left: 0;
-      background: linear-gradient(to right, rgba(248, 245, 236, 0.98) 15%, rgba(248, 245, 236, 0));
+      background: linear-gradient(to right, rgba(248, 245, 236, 0.98) 18%, rgba(248, 245, 236, 0));
     }
 
     .teleprompter-viewport::after {
       right: 0;
-      background: linear-gradient(to left, rgba(248, 245, 236, 0.98) 15%, rgba(248, 245, 236, 0));
+      background: linear-gradient(to left, rgba(248, 245, 236, 0.98) 18%, rgba(248, 245, 236, 0));
     }
 
+    /* Lesekopf (im Kompakt-Modus sichtbar, im Ganzer-Satz-Modus ausgeblendet) */
     .read-head {
       position: absolute;
       left: 50%;
-      top: 10px;
-      bottom: 10px;
-      width: 44px;
+      top: 18px;
+      bottom: 18px;
+      width: 68px;
       transform: translateX(-50%);
       border-left: 2px solid var(--accent-crimson);
       border-right: 2px solid var(--accent-gold);
       background: rgba(166, 132, 70, 0.11);
       z-index: 10;
       pointer-events: none;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, opacity 0.2s ease;
+    }
+
+    .teleprompter-viewport:not(.preview-compact) .read-head {
+      display: none;
     }
 
     .read-head-arrow-top {
       position: absolute;
-      top: -7px;
+      top: -9px;
       left: 50%;
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-top: 7px solid var(--accent-crimson);
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-top: 9px solid var(--accent-crimson);
     }
 
     .read-head-arrow-bottom {
       position: absolute;
-      bottom: -7px;
+      bottom: -9px;
       left: 50%;
       transform: translateX(-50%);
       width: 0;
       height: 0;
-      border-left: 6px solid transparent;
-      border-right: 6px solid transparent;
-      border-bottom: 7px solid var(--accent-crimson);
+      border-left: 8px solid transparent;
+      border-right: 8px solid transparent;
+      border-bottom: 9px solid var(--accent-crimson);
     }
 
-    .teleprompter-track {
+    /* Laufschrift-Track im Kompakt-Modus (1 Zeile) */
+    .teleprompter-viewport.preview-compact .teleprompter-track {
       position: absolute;
       top: 50%;
       left: 0;
@@ -166,39 +188,127 @@
       align-items: center;
       white-space: pre;
       will-change: transform;
-      padding: 0 12px;
+      padding: 0 16px;
     }
 
-    .tp-char {
+    /* Ganzer-Satz-Ansicht im Weit-Modus: umgebrochener Fliesstext für sinnvolles Mitlesen */
+    .teleprompter-viewport:not(.preview-compact) .teleprompter-track {
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none !important;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: center;
+      align-content: center;
+      min-height: 296px;
+      padding: 32px 36px;
+      row-gap: 14px;
+      white-space: normal;
+    }
+
+    /* Blind-Diktat-Modus: verdeckte Zeichen als Punkte mit klarer Wortstruktur */
+    .teleprompter-viewport.preview-blind .tp-char.blind-masked {
+      color: var(--ink-muted);
+      opacity: 0.55;
+    }
+
+    .teleprompter-viewport.preview-blind .tp-char.current.blind-masked {
+      color: var(--accent-crimson) !important;
+      opacity: 1 !important;
+    }
+
+    .tp-word {
+      display: inline-flex;
+      align-items: baseline;
+      white-space: pre;
+    }
+
+    /* Kompakt-Modus Zeichen */
+    .teleprompter-viewport.preview-compact .tp-char {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 26px;
-      height: 54px;
-      font-size: 2.1rem;
+      min-width: 42px;
+      height: 96px;
+      font-size: 3.35rem;
       line-height: 1;
       color: var(--ink-primary);
       transition: color 0.12s ease, opacity 0.15s ease;
     }
 
-    .tp-char.typed {
-      color: #9ca3af;
-      opacity: 0.58;
+    /* Ganzer-Satz-Modus: Vergangene & kommende Wörter kleiner für optimale Satzübersicht */
+    .teleprompter-viewport:not(.preview-compact) .tp-char {
+      display: inline-block;
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: var(--ink-secondary);
+      padding: 2px 1px;
+      transition: font-size 0.14s ease, color 0.12s ease, background-color 0.12s ease;
     }
 
-    .tp-char.current {
-      color: var(--accent-crimson);
+    /* Aktives Wort im Ganzer-Satz-Modus deutlich grösser hervorheben */
+    .teleprompter-viewport:not(.preview-compact) .tp-word.active-word {
+      background: rgba(166, 132, 70, 0.14);
+      border-bottom: 2px solid var(--accent-gold);
+      padding: 2px 6px;
+      margin: 0 3px;
+    }
+
+    .teleprompter-viewport:not(.preview-compact) .tp-word.active-word .tp-char {
+      font-size: 2.55rem;
       font-weight: 600;
-      transform: scale(1.06);
+      color: var(--ink-primary);
     }
 
-    .tp-char.space-symbol {
-      color: rgba(120, 114, 106, 0.45);
-      font-size: 1.35rem;
+    /* Getippte Zeichen */
+    .tp-char.typed {
+      color: #8c867e !important;
+      opacity: 0.65;
     }
 
-    .tp-char.current.space-symbol {
-      color: var(--accent-crimson);
+    /* Aktuelles Zeichen */
+    .tp-char.current {
+      color: var(--accent-crimson) !important;
+      font-weight: 700;
+      opacity: 1 !important;
+    }
+
+    .teleprompter-viewport.preview-compact .tp-char.current {
+      transform: scale(1.05);
+    }
+
+    .teleprompter-viewport:not(.preview-compact) .tp-char.current {
+      background: rgba(139, 30, 36, 0.14);
+      border-bottom: 3px solid var(--accent-crimson);
+    }
+
+    /* Echte Leerstelle ohne Punkt */
+    .teleprompter-viewport.preview-compact .tp-char.space-symbol {
+      min-width: 38px;
+      position: relative;
+    }
+
+    .teleprompter-viewport.preview-compact .tp-char.current.space-symbol::after {
+      content: '';
+      position: absolute;
+      bottom: 16px;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      background-color: var(--accent-crimson);
+      opacity: 0.75;
+    }
+
+    .teleprompter-viewport:not(.preview-compact) .tp-char.space-symbol {
+      min-width: 0.65em;
+    }
+
+    .teleprompter-viewport:not(.preview-compact) .tp-char.current.space-symbol {
+      min-width: 1.1em;
+      background: rgba(139, 30, 36, 0.16);
+      border-bottom: 3px solid var(--accent-crimson);
     }
 
     @keyframes subtleShake {
@@ -244,7 +354,8 @@
 </head>
 <body class="flex flex-col min-h-screen selection:bg-stone-300 selection:text-stone-900">
 
-  <header class="w-full max-w-5xl mx-auto px-4 pt-5 pb-2">
+  <!-- KOPFZEILE -->
+  <header class="w-full max-w-6xl mx-auto px-4 pt-5 pb-2">
     <div class="paper-card px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-4">
         <div class="emblem-cutout w-16 h-16 sm:w-20 sm:h-20" title="Primarschule Erlensträsschen – Klasse 6 (2026–2027)">
@@ -284,18 +395,6 @@
           />
           <span id="noise-volume-label" class="text-xs font-mono-prompt text-stone-800 w-8 text-right">65%</span>
         </div>
-
-        <button
-          id="btn-test-sound"
-          type="button"
-          class="px-3.5 py-1.5 border border-stone-900 bg-stone-50 hover:bg-stone-200 active:translate-y-px text-stone-900 font-medium text-xs transition flex items-center gap-1.5"
-          title="Zufällige Klang-Rarität anhören"
-        >
-          <svg class="w-3.5 h-3.5 text-red-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-          </svg>
-          <span>Klang-Rarität testen</span>
-        </button>
       </div>
     </div>
 
@@ -310,7 +409,7 @@
     </div>
   </header>
 
-  <main class="flex-1 w-full max-w-5xl mx-auto px-4 pb-10 flex flex-col justify-center">
+  <main class="flex-1 w-full max-w-6xl mx-auto px-4 pb-10 flex flex-col justify-center">
 
     <!-- MODUS 1: START / LEHRPERSONEN-EINGABE & TEXTVERWALTUNG -->
     <section id="view-setup" class="paper-card p-6 sm:p-8 transition-all">
@@ -390,10 +489,23 @@
             <svg class="w-3.5 h-3.5 text-red-900" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3" />
             </svg>
-            <span>Als fertige HTML-Datei mit diesem Text herunterladen</span>
+            <span>Als fertige HTML-Datei herunterladen</span>
+          </button>
+
+          <button
+            id="btn-copy-share-link"
+            type="button"
+            class="px-3.5 py-1.5 border border-stone-900 bg-white hover:bg-stone-200 text-stone-900 text-xs font-semibold transition flex items-center justify-center gap-1.5"
+            title="Kopiert einen direkten Link mit Text und Einstellungen in die Zwischenablage"
+          >
+            <svg class="w-3.5 h-3.5 text-stone-800" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
+            </svg>
+            <span>Übungs-Link kopieren</span>
           </button>
         </div>
 
+        <!-- Liste der gespeicherten eigenen Texte -->
         <div id="saved-texts-container" class="hidden mt-3 pt-3 border-t border-stone-400/60">
           <span class="block text-[11px] uppercase tracking-wider text-stone-600 font-semibold mb-2">
             Gespeicherte eigene Übungen:
@@ -402,17 +514,39 @@
         </div>
       </div>
 
-      <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4 bg-stone-100/85 border border-stone-800/60 p-4">
+      <!-- Vorlese- & Teleprompter-Einstellungen (synchronisiert mit Live-Tipp-Modus) -->
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-stone-100/85 border border-stone-800/60 p-4">
         <div class="flex flex-col justify-between">
-          <span class="text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
-            Sprachausgabe (Diktat)
-          </span>
-          <label class="inline-flex items-center gap-2.5 cursor-pointer select-none py-1">
-            <input id="tts-enabled" type="checkbox" checked class="w-4 h-4 accent-red-900" />
-            <span class="text-sm font-medium text-stone-900">Text aktiv vorsprechen</span>
+          <label for="setup-dictation-mode" class="text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
+            Vorlese-Modus (Diktat)
           </label>
-          <p class="text-xs text-stone-600 mt-1">
-            Spricht wortweise mit und passt sich dem Schreibtempo an.
+          <select
+            id="setup-dictation-mode"
+            class="w-full border border-stone-800 bg-white px-3 py-1.5 text-sm font-medium text-stone-900 focus:outline-none"
+          >
+            <option value="word_fluent" selected>Diktat: Wortweise (flüssig)</option>
+            <option value="clause">Diktat: Satz / Halbsatz</option>
+            <option value="silent">Nur Teleprompter (stumm)</option>
+          </select>
+          <p class="text-xs text-stone-600 mt-1.5">
+            Wählt zwischen flüssigem Wortdiktat, ganzen Halbsätzen oder stummem Abtippen.
+          </p>
+        </div>
+
+        <div class="flex flex-col justify-between">
+          <label for="setup-preview-mode" class="text-xs font-semibold uppercase tracking-wider text-stone-700 mb-1.5">
+            Teleprompter-Vorschau
+          </label>
+          <select
+            id="setup-preview-mode"
+            class="w-full border border-stone-800 bg-white px-3 py-1.5 text-sm font-medium text-stone-900 focus:outline-none"
+          >
+            <option value="wide" selected>Weit (Ganzer Satz)</option>
+            <option value="compact">Kompakt (1 Zeile Laufband)</option>
+            <option value="blind">Nur Gehör (Blind-Diktat)</option>
+          </select>
+          <p class="text-xs text-stone-600 mt-1.5">
+            Ganzer Satz, 1-Zeilen-Laufband oder Gehörtraining ohne Textvorschau.
           </p>
         </div>
 
@@ -426,7 +560,7 @@
           >
             <option value="">Systemstandard (Deutsch)</option>
           </select>
-          <p class="text-xs text-stone-600 mt-1">
+          <p class="text-xs text-stone-600 mt-1.5">
             Wählt automatisch eine deutsche Systemstimme.
           </p>
         </div>
@@ -447,8 +581,8 @@
             value="1.0"
             class="w-full my-1.5"
           />
-          <p class="text-xs text-stone-600 mt-1">
-            Beschleunigt sich dynamisch bei schnellem Tippen.
+          <p class="text-xs text-stone-600 mt-1.5">
+            Passt sich dynamisch an schnelles Tippen an.
           </p>
         </div>
       </div>
@@ -472,7 +606,7 @@
       </div>
     </section>
 
-    <!-- MODUS 2: TELEPROMPTER & TIPP-MODUS -->
+    <!-- MODUS 2: VERGRÖSSERTER TELEPROMPTER & TIPP-MODUS -->
     <section id="view-typing" class="hidden paper-card-strong overflow-hidden transition-all">
       <div class="px-6 py-4 bg-stone-100/85 border-b border-stone-800/50 flex flex-wrap items-center justify-between gap-4">
         <div class="flex items-center gap-5 sm:gap-7">
@@ -502,9 +636,9 @@
             id="btn-repeat-word"
             type="button"
             class="px-3 py-1.5 border border-stone-800 bg-white hover:bg-stone-200 text-xs font-medium text-stone-900 transition"
-            title="Aktuelles Wort nochmals vorsprechen"
+            title="Aktuelles Wort oder aktuellen Abschnitt nochmals vorsprechen"
           >
-            Wort wiederholen
+            Wort / Abschnitt wiederholen
           </button>
           <button
             id="btn-abort-exercise"
@@ -516,17 +650,48 @@
         </div>
       </div>
 
+      <!-- Kompakte Live-Steuerleiste direkt über dem Teleprompter -->
+      <div class="px-6 py-2.5 bg-stone-200/75 border-b border-stone-800/40 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="uppercase tracking-wider font-semibold text-stone-700">Vorlese-Modus:</span>
+          <select
+            id="live-dictation-mode"
+            class="border border-stone-800 bg-white px-2.5 py-1 text-xs font-medium text-stone-900 focus:outline-none"
+          >
+            <option value="word_fluent">Wortweise (flüssig)</option>
+            <option value="clause">Satz / Halbsatz</option>
+            <option value="silent">Nur Teleprompter (stumm)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="uppercase tracking-wider font-semibold text-stone-700">Vorschau-Tiefe:</span>
+          <select
+            id="live-preview-mode"
+            class="border border-stone-800 bg-white px-2.5 py-1 text-xs font-medium text-stone-900 focus:outline-none"
+          >
+            <option value="wide">Weit (Ganzer Satz)</option>
+            <option value="compact">Kompakt (1 Zeile Laufband)</option>
+            <option value="blind">Nur Gehör (Blind-Diktat)</option>
+          </select>
+        </div>
+      </div>
+
       <div class="w-full h-2 bg-stone-200 border-b border-stone-400/50">
         <div id="progress-bar-fill" class="h-full bg-red-900 transition-all duration-150" style="width: 0%"></div>
       </div>
 
-      <div class="px-6 pt-5 pb-3 flex flex-col items-center justify-center text-center">
-        <span class="text-[11px] uppercase tracking-widest text-stone-600 mb-1">Aktuelles Wort</span>
-        <div id="current-word-display" class="font-serif-school text-2xl sm:text-3xl font-bold text-stone-900 tracking-wide min-h-[2.25rem]">
-          Bereit ...
+      <!-- Aktuelles Wort & Satz-Orientierung über dem Display -->
+      <div class="px-6 pt-4 pb-3 flex flex-col items-center justify-center text-center min-h-[4.25rem]">
+        <span id="sentence-counter-label" class="text-[11px] uppercase tracking-widest text-stone-600 mb-1">Satz 1</span>
+        <div id="current-word-display" class="hidden font-serif-school text-3xl sm:text-4xl font-bold text-stone-900 tracking-wide min-h-[2.5rem]">
+          Mythos
+        </div>
+        <div id="sentence-preview-display" class="mt-0.5 max-w-3xl text-xs sm:text-sm font-mono-prompt text-stone-600 leading-relaxed">
         </div>
       </div>
 
+      <!-- Doppelt so grosses Teleprompter-Fenster (296px / 160px kompakt) -->
       <div id="teleprompter-box" class="teleprompter-viewport cursor-text" title="Klicken zum Fokussieren">
         <div id="read-head" class="read-head">
           <div class="read-head-arrow-top"></div>
@@ -618,7 +783,7 @@
       <div class="bg-stone-100/90 border border-stone-800/70 p-4 sm:p-5 mb-7">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-xs font-semibold uppercase tracking-wider text-stone-800">
-            Ausgelöste Störgeräusch-Raritäten
+            Ausgelöste Störgeräusche
           </h3>
           <span id="res-sound-total" class="text-xs font-mono-prompt text-stone-600">0 Auslösungen</span>
         </div>
@@ -655,6 +820,11 @@
   </main>
 
   <script>
+    /**
+     * ============================================================================
+     * 1. WEB AUDIO API SYNTHESIZER: 20 EINZIGARTIGE STÖRGERÄUSCH-RARITÄTEN
+     * ============================================================================
+     */
     class SoundOdditiesEngine {
       constructor() {
         this.ctx = null;
@@ -1284,20 +1454,37 @@
       }
     }
 
+    /**
+     * ============================================================================
+     * 2. ADAPTIVE SPRACHAUSGABE (WEB SPEECH API: WORTWEISE FLÜSSIG, HALBSATZ, STUMM)
+     * ============================================================================
+     */
     class AdaptiveDictation {
       constructor() {
         this.supported = 'speechSynthesis' in window;
-        this.enabled = true;
+        this.mode = 'word_fluent'; // 'word_fluent' | 'clause' | 'silent'
         this.baseRate = 1.0;
         this.selectedVoiceURI = '';
         this.voices = [];
         this.lastSpokenWordIndex = -1;
+        this.lastSpokenClauseIndex = -1;
         this.words = [];
         this.charToWordMap = [];
+        this.clauses = [];
+        this.charToClauseMap = [];
+        this.speechQueue = [];
+        this.isSpeaking = false;
 
         if (this.supported) {
           this.loadVoices();
           window.speechSynthesis.onvoiceschanged = () => this.loadVoices();
+        }
+      }
+
+      setMode(newMode) {
+        this.mode = newMode;
+        if (newMode === 'silent') {
+          this.stop();
         }
       }
 
@@ -1340,8 +1527,13 @@
       prepareText(normalizedText) {
         this.words = [];
         this.charToWordMap = new Array(normalizedText.length).fill(0);
+        this.clauses = [];
+        this.charToClauseMap = new Array(normalizedText.length).fill(0);
         this.lastSpokenWordIndex = -1;
+        this.lastSpokenClauseIndex = -1;
+        this.stop();
 
+        // 1. Wörter indizieren
         const regex = /\S+/g;
         let match;
         let wordIdx = 0;
@@ -1362,6 +1554,30 @@
           }
           wordIdx++;
         }
+
+        // 2. Sätze & Halbsätze anhand von Satzzeichen (. , ; : ! ? –) aufteilen
+        let clauseStart = 0;
+        let clauseIdx = 0;
+        for (let i = 0; i < normalizedText.length; i++) {
+          const ch = normalizedText[i];
+          const isBreak = /[.,;:!?–]/.test(ch);
+          const isEnd = i === normalizedText.length - 1;
+          if (isBreak || isEnd) {
+            const rawSlice = normalizedText.slice(clauseStart, i + 1).trim();
+            if (rawSlice.length > 0) {
+              this.clauses.push({
+                text: rawSlice,
+                start: clauseStart,
+                end: i + 1
+              });
+              for (let k = clauseStart; k <= i; k++) {
+                this.charToClauseMap[k] = clauseIdx;
+              }
+              clauseIdx++;
+            }
+            clauseStart = i + 1;
+          }
+        }
       }
 
       getCurrentWord(charIndex) {
@@ -1370,23 +1586,38 @@
         return this.words[wIdx] ? this.words[wIdx].text : '';
       }
 
-      onCharacterProgress(charIndex, currentCpm, forceRepeat = false) {
-        if (!this.supported || !this.enabled || this.words.length === 0) return;
-        if (charIndex >= this.charToWordMap.length) return;
+      getUpcomingPreview(charIndex) {
+        if (this.words.length === 0) return '';
+        const wIdx = this.charToWordMap[Math.min(charIndex, this.charToWordMap.length - 1)] || 0;
+        const upcomingWords = this.words.slice(wIdx + 1, wIdx + 10).map((w) => w.text);
+        if (upcomingWords.length === 0) return 'Ende des Textes erreicht';
+        return 'Danach: ' + upcomingWords.join(' ') + (wIdx + 10 < this.words.length ? ' …' : '');
+      }
 
-        const wIdx = this.charToWordMap[charIndex];
-        if (!forceRepeat && wIdx === this.lastSpokenWordIndex) {
-          return;
+      enqueueSpeech(rawText, currentCpm, interruptCurrent = false) {
+        if (!this.supported || this.mode === 'silent') return;
+        const cleanText = rawText.replace(/^[„"‚'«»()]+|[“"‘'«»()]+$/g, '').trim();
+        if (!cleanText) return;
+
+        if (interruptCurrent) {
+          window.speechSynthesis.cancel();
+          this.speechQueue = [];
+          this.isSpeaking = false;
         }
 
-        this.lastSpokenWordIndex = wIdx;
-        const wordObj = this.words[wIdx];
-        if (!wordObj) return;
+        // Warteschlange auf maximal 2 Einträge begrenzen, damit die Stimme bei raschem Tippen flüssig bleibt
+        if (this.speechQueue.length >= 2) {
+          this.speechQueue.shift();
+        }
+        this.speechQueue.push({ text: cleanText, cpm: currentCpm });
+        this.processQueue();
+      }
 
-        const speakable = wordObj.text.replace(/^[„"‚'«»()]+|[“"‘'«»(),.;:!?]+$/g, '') || wordObj.text;
+      processQueue() {
+        if (this.isSpeaking || this.speechQueue.length === 0 || this.mode === 'silent') return;
 
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(speakable);
+        const nextItem = this.speechQueue.shift();
+        const utter = new SpeechSynthesisUtterance(nextItem.text);
         utter.lang = 'de-DE';
 
         if (this.selectedVoiceURI) {
@@ -1394,20 +1625,68 @@
           if (found) utter.voice = found;
         }
 
-        const speedFactor = currentCpm > 0 ? Math.max(0.85, Math.min(1.65, currentCpm / 165)) : 1.0;
-        utter.rate = Math.max(0.65, Math.min(1.9, this.baseRate * speedFactor));
+        // Dynamische Sprechgeschwindigkeit je nach Tipptempo + leichtes Aufholen bei Warteschlange
+        const queueBoost = this.speechQueue.length > 0 ? 1.15 : 1.0;
+        const speedFactor = nextItem.cpm > 0 ? Math.max(0.9, Math.min(1.75, nextItem.cpm / 155)) : 1.0;
+        utter.rate = Math.max(0.65, Math.min(2.1, this.baseRate * speedFactor * queueBoost));
         utter.pitch = 1.0;
+
+        this.isSpeaking = true;
+        utter.onend = () => {
+          this.isSpeaking = false;
+          this.processQueue();
+        };
+        utter.onerror = () => {
+          this.isSpeaking = false;
+          this.processQueue();
+        };
 
         window.speechSynthesis.speak(utter);
       }
 
+      onCharacterProgress(charIndex, currentCpm, forceRepeat = false) {
+        if (!this.supported || this.mode === 'silent' || this.words.length === 0) return;
+        if (charIndex >= this.charToWordMap.length) return;
+
+        if (this.mode === 'clause') {
+          const cIdx = this.charToClauseMap[charIndex] || 0;
+          if (!forceRepeat && cIdx === this.lastSpokenClauseIndex) {
+            return;
+          }
+          this.lastSpokenClauseIndex = cIdx;
+          const clauseObj = this.clauses[cIdx];
+          if (clauseObj) {
+            this.enqueueSpeech(clauseObj.text, currentCpm, true);
+          }
+        } else {
+          // Modus 'word_fluent': spricht jedes neue Wort flüssig ohne hartes Abschneiden aus
+          const wIdx = this.charToWordMap[charIndex] || 0;
+          if (!forceRepeat && wIdx === this.lastSpokenWordIndex) {
+            return;
+          }
+          this.lastSpokenWordIndex = wIdx;
+          const wordObj = this.words[wIdx];
+          if (wordObj) {
+            const speakable = wordObj.text.replace(/^[„"‚'«»()]+|[“"‘'«»(),.;:!?]+$/g, '') || wordObj.text;
+            this.enqueueSpeech(speakable, currentCpm, forceRepeat);
+          }
+        }
+      }
+
       stop() {
+        this.speechQueue = [];
+        this.isSpeaking = false;
         if (this.supported) {
           window.speechSynthesis.cancel();
         }
       }
     }
 
+    /**
+     * ============================================================================
+     * 3. HAUPTSTEUERUNG: TELEPROMPTER, TEXTVERWALTUNG & AUSWERTUNG
+     * ============================================================================
+     */
     const STORAGE_KEY_CUSTOM_TEXTS = 'erlenstraesschen_klasse6_custom_texts_v1';
     const EMBEDDED_DEFAULT_TEXT = ``;
 
@@ -1434,6 +1713,7 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
 
     const state = {
       mode: 'setup',
+      previewMode: 'wide', // 'wide' | 'compact' | 'blind'
       sourceText: '',
       currentIndex: 0,
       totalKeystrokes: 0,
@@ -1444,6 +1724,12 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
       animFrameId: null,
       charElements: [],
       charCenters: [],
+      wordElements: [],
+      charToWordElementIdx: [],
+      sentences: [],
+      charToSentenceIdx: [],
+      renderedSentenceIdx: -1,
+      activeWordIdx: -1,
       currentScrollX: 0,
       targetScrollX: 0,
       recentTimestamps: [],
@@ -1469,7 +1755,9 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
     const elLiveErrors = document.getElementById('live-errors');
     const elLiveProgress = document.getElementById('live-progress');
     const elProgressFill = document.getElementById('progress-bar-fill');
+    const elSentenceCounter = document.getElementById('sentence-counter-label');
     const elCurrentWord = document.getElementById('current-word-display');
+    const elSentencePreview = document.getElementById('sentence-preview-display');
     const elNextCharHint = document.getElementById('next-char-hint');
     const elFocusIndicator = document.getElementById('focus-indicator');
     const elFocusStatus = document.getElementById('focus-status-text');
@@ -1537,39 +1825,138 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
       elViewResults.classList.toggle('hidden', newMode !== 'results');
     }
 
-    function buildTeleprompterTrack(text) {
-      elTeleprompterTrack.innerHTML = '';
-      state.charElements = [];
-      state.charCenters = [];
+    /* Zerlegt den Gesamttext in vollständige Sätze für die Ganzer-Satz-Ansicht */
+    function buildSentencesIndex(text) {
+      state.sentences = [];
+      state.charToSentenceIdx = new Array(text.length).fill(0);
 
-      const fragment = document.createDocumentFragment();
+      let start = 0;
+      let sIdx = 0;
       for (let i = 0; i < text.length; i++) {
         const ch = text[i];
-        const span = document.createElement('span');
-        span.className = 'tp-char';
-        if (ch === ' ') {
-          span.textContent = '·';
-          span.classList.add('space-symbol');
-        } else {
-          span.textContent = ch;
+        const isSentenceEnd = /[.!?]/.test(ch) && (i === text.length - 1 || text[i + 1] === ' ');
+        const isLastChar = i === text.length - 1;
+        if (isSentenceEnd || isLastChar) {
+          let end = i + 1;
+          while (end < text.length && text[end] === ' ') {
+            end++;
+          }
+          state.sentences.push({ start, end });
+          for (let k = start; k < end; k++) {
+            state.charToSentenceIdx[k] = sIdx;
+          }
+          sIdx++;
+          start = end;
         }
-        if (i === 0) {
-          span.classList.add('current');
-        }
-        fragment.appendChild(span);
-        state.charElements.push(span);
       }
+    }
 
-      elTeleprompterTrack.appendChild(fragment);
-      measureCharacterCenters();
+    /* Baut wahlweise den ganzen aktuellen Satz (Weit/Blind) oder das 1-Zeilen-Laufband (Kompakt) auf */
+    function buildTeleprompterTrack(text) {
+      elTeleprompterTrack.innerHTML = '';
+      state.charElements = new Array(text.length);
+      state.charCenters = [];
+      state.wordElements = [];
+      state.charToWordElementIdx = new Array(text.length).fill(-1);
+      state.activeWordIdx = -1;
+
+      if (state.previewMode === 'wide' || state.previewMode === 'blind') {
+        const isBlind = state.previewMode === 'blind';
+        const sIdx = state.charToSentenceIdx[Math.min(state.currentIndex, text.length - 1)] || 0;
+        state.renderedSentenceIdx = sIdx;
+        const sent = state.sentences[sIdx] || { start: 0, end: text.length };
+
+        const fragment = document.createDocumentFragment();
+        let i = sent.start;
+        while (i < sent.end) {
+          if (text[i] === ' ') {
+            const sp = document.createElement('span');
+            sp.className = 'tp-char space-symbol';
+            sp.textContent = ' ';
+            if (i < state.currentIndex) sp.classList.add('typed');
+            if (i === state.currentIndex) sp.classList.add('current');
+            fragment.appendChild(sp);
+            state.charElements[i] = sp;
+            i++;
+          } else {
+            const wordSpan = document.createElement('span');
+            wordSpan.className = 'tp-word';
+            const wElIdx = state.wordElements.length;
+            state.wordElements.push(wordSpan);
+
+            while (i < sent.end && text[i] !== ' ') {
+              const chSpan = document.createElement('span');
+              chSpan.className = 'tp-char';
+              if (i < state.currentIndex) {
+                chSpan.textContent = text[i];
+                chSpan.classList.add('typed');
+              } else {
+                chSpan.textContent = isBlind ? '•' : text[i];
+                if (isBlind) chSpan.classList.add('blind-masked');
+                if (i === state.currentIndex) chSpan.classList.add('current');
+              }
+              wordSpan.appendChild(chSpan);
+              state.charElements[i] = chSpan;
+              state.charToWordElementIdx[i] = wElIdx;
+              i++;
+            }
+            fragment.appendChild(wordSpan);
+          }
+        }
+
+        elTeleprompterTrack.appendChild(fragment);
+        elTeleprompterTrack.style.transform = 'none';
+        updateActiveWordHighlight();
+      } else {
+        state.renderedSentenceIdx = -1;
+        const fragment = document.createDocumentFragment();
+        for (let i = 0; i < text.length; i++) {
+          const ch = text[i];
+          const span = document.createElement('span');
+          span.className = 'tp-char';
+          if (ch === ' ') {
+            span.textContent = ' ';
+            span.classList.add('space-symbol');
+          } else {
+            span.textContent = ch;
+          }
+          if (i < state.currentIndex) span.classList.add('typed');
+          if (i === state.currentIndex) span.classList.add('current');
+          fragment.appendChild(span);
+          state.charElements[i] = span;
+        }
+
+        elTeleprompterTrack.appendChild(fragment);
+        measureCharacterCenters();
+      }
+    }
+
+    function updateActiveWordHighlight() {
+      if (state.previewMode === 'compact') return;
+      let targetIdx = state.currentIndex;
+      if (targetIdx < state.sourceText.length && state.sourceText[targetIdx] === ' ' && targetIdx + 1 < state.sourceText.length) {
+        targetIdx++;
+      }
+      const newWIdx = state.charToWordElementIdx[targetIdx] ?? -1;
+      if (newWIdx !== state.activeWordIdx) {
+        if (state.activeWordIdx >= 0 && state.wordElements[state.activeWordIdx]) {
+          state.wordElements[state.activeWordIdx].classList.remove('active-word');
+        }
+        if (newWIdx >= 0 && state.wordElements[newWIdx]) {
+          state.wordElements[newWIdx].classList.add('active-word');
+        }
+        state.activeWordIdx = newWIdx;
+      }
     }
 
     function measureCharacterCenters() {
-      state.charCenters = state.charElements.map((el) => el.offsetLeft + el.offsetWidth / 2);
+      if (state.previewMode !== 'compact') return;
+      state.charCenters = state.charElements.map((el) => (el ? el.offsetLeft + el.offsetWidth / 2 : 0));
       updateTargetScroll(true);
     }
 
     function updateTargetScroll(immediate = false) {
+      if (state.previewMode !== 'compact') return;
       const boxWidth = elTeleprompterBox.clientWidth;
       const centerViewport = boxWidth / 2;
       const idx = Math.min(state.currentIndex, state.charCenters.length - 1);
@@ -1588,12 +1975,14 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
       const tick = () => {
         if (state.mode !== 'typing') return;
 
-        const diff = state.targetScrollX - state.currentScrollX;
-        if (Math.abs(diff) > 0.15) {
-          const cpm = calculateInstantCpm();
-          const responsiveness = Math.min(0.36, Math.max(0.14, 0.14 + (cpm / 400) * 0.18));
-          state.currentScrollX += diff * responsiveness;
-          elTeleprompterTrack.style.transform = `translate3d(${state.currentScrollX.toFixed(2)}px, -50%, 0)`;
+        if (state.previewMode === 'compact') {
+          const diff = state.targetScrollX - state.currentScrollX;
+          if (Math.abs(diff) > 0.15) {
+            const cpm = calculateInstantCpm();
+            const responsiveness = Math.min(0.36, Math.max(0.14, 0.14 + (cpm / 400) * 0.18));
+            state.currentScrollX += diff * responsiveness;
+            elTeleprompterTrack.style.transform = `translate3d(${state.currentScrollX.toFixed(2)}px, -50%, 0)`;
+          }
         }
 
         state.animFrameId = requestAnimationFrame(tick);
@@ -1612,10 +2001,35 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
 
       if (state.currentIndex < len) {
         const nextChar = state.sourceText[state.currentIndex];
-        elNextCharHint.textContent = nextChar === ' ' ? 'Leertaste' : nextChar;
-        elCurrentWord.textContent = dictation.getCurrentWord(state.currentIndex);
+        if (state.previewMode === 'blind') {
+          elNextCharHint.textContent = nextChar === ' ' ? 'Leertaste' : 'Nach Gehör';
+          elCurrentWord.classList.add('hidden');
+          const sIdx = state.charToSentenceIdx[state.currentIndex] || 0;
+          elSentenceCounter.textContent = `Blind-Diktat · Satz ${sIdx + 1} von ${state.sentences.length}`;
+          elSentencePreview.textContent = 'Höre genau hin – bereits getippte Buchstaben erscheinen fortlaufend.';
+        } else if (state.previewMode === 'wide') {
+          elNextCharHint.textContent = nextChar === ' ' ? 'Leertaste' : nextChar;
+          // Im Ganzer-Satz-Modus steht das Zielwort bereits gross im Display -> obere Wort-Box ausgeblendet
+          elCurrentWord.classList.add('hidden');
+          const sIdx = state.charToSentenceIdx[state.currentIndex] || 0;
+          elSentenceCounter.textContent = `Satz ${sIdx + 1} von ${state.sentences.length}`;
+          const nextSent = state.sentences[sIdx + 1];
+          if (nextSent) {
+            const nextText = state.sourceText.slice(nextSent.start, nextSent.end).trim();
+            elSentencePreview.textContent = 'Nächster Satz: ' + (nextText.length > 95 ? nextText.slice(0, 95) + ' …' : nextText);
+          } else {
+            elSentencePreview.textContent = 'Letzter Satz des Textes';
+          }
+        } else {
+          elNextCharHint.textContent = nextChar === ' ' ? 'Leertaste' : nextChar;
+          elCurrentWord.classList.remove('hidden');
+          elCurrentWord.textContent = dictation.getCurrentWord(state.currentIndex);
+          elSentenceCounter.textContent = 'Aktuelles Wort';
+          elSentencePreview.textContent = '';
+        }
       } else {
         elNextCharHint.textContent = 'Fertig';
+        elSentencePreview.textContent = '';
       }
     }
 
@@ -1638,6 +2052,7 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
       state.triggeredSounds = {};
       state.mistakesMap = {};
 
+      buildSentencesIndex(normalized);
       dictation.prepareText(normalized);
       switchMode('typing');
       buildTeleprompterTrack(normalized);
@@ -1686,8 +2101,11 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
 
         const prevEl = state.charElements[state.currentIndex];
         if (prevEl) {
-          prevEl.classList.remove('current');
+          prevEl.classList.remove('current', 'blind-masked');
           prevEl.classList.add('typed');
+          if (state.previewMode === 'blind') {
+            prevEl.textContent = expectedChar;
+          }
         }
 
         state.currentIndex++;
@@ -1697,12 +2115,24 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
           return;
         }
 
-        const nextEl = state.charElements[state.currentIndex];
-        if (nextEl) {
-          nextEl.classList.add('current');
+        // Im Ganzer-Satz- oder Blind-Diktat-Modus automatisch zum nächsten Satz wechseln
+        if (state.previewMode === 'wide' || state.previewMode === 'blind') {
+          const nextSentenceIdx = state.charToSentenceIdx[state.currentIndex] || 0;
+          if (nextSentenceIdx !== state.renderedSentenceIdx) {
+            buildTeleprompterTrack(state.sourceText);
+          } else {
+            const nextEl = state.charElements[state.currentIndex];
+            if (nextEl) nextEl.classList.add('current');
+            updateActiveWordHighlight();
+          }
+        } else {
+          const nextEl = state.charElements[state.currentIndex];
+          if (nextEl) {
+            nextEl.classList.add('current');
+          }
+          updateTargetScroll(false);
         }
 
-        updateTargetScroll(false);
         updateTypingIndicators();
 
         const instantCpm = calculateInstantCpm();
@@ -1720,9 +2150,18 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
           showSoundToast(soundName);
         }
 
-        elReadHead.classList.remove('shake-error');
-        void elReadHead.offsetWidth;
-        elReadHead.classList.add('shake-error');
+        if (state.previewMode === 'compact') {
+          elReadHead.classList.remove('shake-error');
+          void elReadHead.offsetWidth;
+          elReadHead.classList.add('shake-error');
+        } else {
+          const curEl = state.charElements[state.currentIndex];
+          if (curEl) {
+            curEl.classList.remove('shake-error');
+            void curEl.offsetWidth;
+            curEl.classList.add('shake-error');
+          }
+        }
       }
     }
 
@@ -1821,6 +2260,7 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
       const list = loadCustomTexts();
       const container = document.getElementById('saved-texts-container');
       const listEl = document.getElementById('saved-texts-list');
+      if (!container || !listEl) return;
       listEl.innerHTML = '';
 
       if (list.length === 0) {
@@ -1958,11 +2398,87 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
       showSetupNotice(`Übung „${title}“ wurde im Browser gespeichert.`);
     });
 
-    document.getElementById('btn-export-html').addEventListener('click', exportStandaloneHtmlWithText);
+    const btnExportHtml = document.getElementById('btn-export-html');
+    if (btnExportHtml) {
+      btnExportHtml.addEventListener('click', exportStandaloneHtmlWithText);
+    }
 
+    function encodeSharePayload(obj) {
+      try {
+        const json = JSON.stringify(obj);
+        const bytes = new TextEncoder().encode(json);
+        let bin = '';
+        bytes.forEach((b) => { bin += String.fromCharCode(b); });
+        return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function decodeSharePayload(str) {
+      try {
+        let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function copyShareLinkToClipboard() {
+      const rawText = elInputSource.value.trim();
+      if (normalizePracticeText(rawText).length < 3) {
+        showSetupNotice('Bitte gib zuerst einen Übungstext ein, bevor du einen Link kopierst.');
+        return;
+      }
+
+      const matchedPreset = Object.entries(PRESET_TEXTS).find(([, val]) => val.trim() === rawText);
+      const payload = {
+        d: elSetupDictationMode.value,
+        p: elSetupPreviewMode.value,
+        r: parseFloat(elTtsRate.value)
+      };
+
+      if (matchedPreset) {
+        payload.preset = matchedPreset[0];
+      } else {
+        payload.text = rawText;
+      }
+
+      const encoded = encodeSharePayload(payload);
+      const baseUrl = window.location.href.split('#')[0];
+      const shareUrl = `${baseUrl}#uebung=${encoded}`;
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = shareUrl;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showSetupNotice('Direkter Übungs-Link wurde in die Zwischenablage kopiert! Beim Öffnen startet die Übung sofort.');
+      } catch (err) {
+        showSetupNotice('Link konnte nicht automatisch kopiert werden: ' + shareUrl);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    const btnCopyShareLink = document.getElementById('btn-copy-share-link');
+    if (btnCopyShareLink) {
+      btnCopyShareLink.addEventListener('click', copyShareLinkToClipboard);
+    }
+
+    // Audio & Störgeräusche Steuerung
     const elNoiseEnabled = document.getElementById('noise-enabled');
     const elNoiseVolume = document.getElementById('noise-volume');
     const elNoiseVolumeLabel = document.getElementById('noise-volume-label');
+    const elTtsVoice = document.getElementById('tts-voice');
+    const elTtsRate = document.getElementById('tts-base-rate');
+    const elTtsRateLabel = document.getElementById('tts-rate-label');
 
     elNoiseEnabled.addEventListener('change', (e) => {
       soundEngine.setEnabled(e.target.checked);
@@ -1974,33 +2490,114 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
       elNoiseVolumeLabel.textContent = `${Math.round(val * 100)}%`;
     });
 
-    document.getElementById('btn-test-sound').addEventListener('click', () => {
-      const name = soundEngine.playRandom();
-      showSoundToast(name);
-      if (state.mode === 'typing') {
-        focusTyperInput();
+    if (elTtsVoice) {
+      elTtsVoice.addEventListener('change', (e) => {
+        dictation.selectedVoiceURI = e.target.value;
+      });
+    }
+
+    if (elTtsRate) {
+      elTtsRate.addEventListener('input', () => {
+        const rate = parseFloat(elTtsRate.value);
+        dictation.baseRate = rate;
+        if (elTtsRateLabel) {
+          elTtsRateLabel.textContent = `${rate.toFixed(2).replace(/\.00$/, '.0')}x`;
+        }
+      });
+    }
+
+    // Synchronisation zwischen Setup- und Live-Umschaltern (Vorlese-Modus & Vorschau-Tiefe)
+    const elSetupDictationMode = document.getElementById('setup-dictation-mode');
+    const elLiveDictationMode = document.getElementById('live-dictation-mode');
+    const elSetupPreviewMode = document.getElementById('setup-preview-mode');
+    const elLivePreviewMode = document.getElementById('live-preview-mode');
+
+    function syncDictationMode(mode) {
+      elSetupDictationMode.value = mode;
+      elLiveDictationMode.value = mode;
+      dictation.setMode(mode);
+      if (state.mode === 'typing' && mode !== 'silent') {
+        dictation.onCharacterProgress(state.currentIndex, calculateInstantCpm(), true);
       }
+    }
+
+    function syncPreviewMode(mode) {
+      state.previewMode = mode;
+      elSetupPreviewMode.value = mode;
+      elLivePreviewMode.value = mode;
+
+      elTeleprompterBox.classList.remove('preview-compact', 'preview-blind');
+      if (mode === 'compact') {
+        elTeleprompterBox.classList.add('preview-compact');
+      } else if (mode === 'blind') {
+        elTeleprompterBox.classList.add('preview-blind');
+        // Falls im Blind-Diktat der Ton stumm war, automatisch auf flüssiges Wort-Diktat schalten
+        if (dictation.mode === 'silent') {
+          syncDictationMode('word_fluent');
+        }
+      }
+
+      if (state.mode === 'typing' && state.sourceText.length > 0) {
+        buildTeleprompterTrack(state.sourceText);
+        updateTypingIndicators();
+      }
+    }
+
+    elSetupDictationMode.addEventListener('change', (e) => {
+      syncDictationMode(e.target.value);
     });
 
-    document.getElementById('tts-enabled').addEventListener('change', (e) => {
-      dictation.enabled = e.target.checked;
+    elLiveDictationMode.addEventListener('change', (e) => {
+      syncDictationMode(e.target.value);
+      focusTyperInput();
     });
 
-    document.getElementById('tts-voice').addEventListener('change', (e) => {
-      dictation.selectedVoiceURI = e.target.value;
+    elSetupPreviewMode.addEventListener('change', (e) => {
+      syncPreviewMode(e.target.value);
     });
 
-    const elTtsRate = document.getElementById('tts-base-rate');
-    const elTtsRateLabel = document.getElementById('tts-rate-label');
-    elTtsRate.addEventListener('input', () => {
-      const r = parseFloat(elTtsRate.value);
-      dictation.baseRate = r;
-      elTtsRateLabel.textContent = `${r.toFixed(2).replace(/\.00$/, '.0')}x`;
+    elLivePreviewMode.addEventListener('change', (e) => {
+      syncPreviewMode(e.target.value);
+      focusTyperInput();
     });
+
+    // Direktstart prüfen, falls ein geteilter Übungs-Link (#uebung=...) geöffnet wurde
+    (function checkSharedExerciseHash() {
+      const hash = window.location.hash || '';
+      if (!hash.startsWith('#uebung=')) return;
+      const data = decodeSharePayload(hash.slice('#uebung='.length));
+      if (!data) return;
+
+      if (data.preset && PRESET_TEXTS[data.preset]) {
+        elInputSource.value = PRESET_TEXTS[data.preset];
+      } else if (data.text) {
+        elInputSource.value = data.text;
+      }
+      updateSetupCharCount();
+
+      if (data.d) syncDictationMode(data.d);
+      if (data.p) syncPreviewMode(data.p);
+      if (typeof data.r === 'number' && !isNaN(data.r)) {
+        dictation.baseRate = data.r;
+        elTtsRate.value = String(data.r);
+        elTtsRateLabel.textContent = `${data.r.toFixed(2).replace(/\.00$/, '.0')}x`;
+      }
+
+      if (normalizePracticeText(elInputSource.value).length >= 3) {
+        startExercise();
+      }
+    })();
 
     document.getElementById('btn-start-exercise').addEventListener('click', () => {
       soundEngine.ensureContext();
       startExercise();
+    });
+
+    document.getElementById('btn-repeat-word').addEventListener('click', () => {
+      if (state.mode === 'typing') {
+        dictation.onCharacterProgress(state.currentIndex, calculateInstantCpm(), true);
+        focusTyperInput();
+      }
     });
 
     document.getElementById('btn-abort-exercise').addEventListener('click', () => {
@@ -2008,11 +2605,6 @@ Von der heute gefühlten Winterromantik bleibt mit Blick auf das historische Pal
       cancelAnimationFrame(state.animFrameId);
       dictation.stop();
       switchMode('setup');
-    });
-
-    document.getElementById('btn-repeat-word').addEventListener('click', () => {
-      dictation.onCharacterProgress(state.currentIndex, calculateInstantCpm(), true);
-      focusTyperInput();
     });
 
     document.getElementById('btn-retry-same').addEventListener('click', () => {
